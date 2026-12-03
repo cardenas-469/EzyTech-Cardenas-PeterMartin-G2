@@ -1,6 +1,18 @@
-"""Project-wide error handlers that render friendly pages instead of tracebacks."""
+"""Project-wide views: health check and friendly error pages."""
 
+from django.db import connection
+from django.http import JsonResponse
 from django.shortcuts import render
+
+
+def health(request):
+    """Lightweight readiness check used by the hosting platform."""
+    try:
+        with connection.cursor() as cursor:
+            cursor.execute('SELECT 1')
+    except Exception:
+        return JsonResponse({'status': 'error'}, status=503)
+    return JsonResponse({'status': 'ok'})
 
 
 def permission_denied(request, exception=None):
