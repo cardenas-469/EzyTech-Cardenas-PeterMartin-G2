@@ -1,0 +1,108 @@
+# EzyTech Deployment Guide (PD4)
+
+This guide describes the production deployment used for Project Development 4:
+Django 4.2 on **Render** (Gunicorn + WhiteNoise) with a hosted **PostgreSQL**
+database (Supabase). The same configuration works on Railway or any host that
+provides a `DATABASE_URL`, a `PORT`, and environment variables.
+
+## 1. Hosted PostgreSQL (Supabase)
+
+1. Sign in at <https://supabase.com> and create a project (free plan).
+2. Open **Project Settings → Database** and copy the **Session pooler**
+   connection string. It looks like:
+   ```
+   postgresql://postgres.<project-ref>:<password>@aws-0-<region>.pooler.supabase.com:5432/postgres?sslmode=require
+   ```
+3. Keep the password safe. It becomes the `DATABASE_URL` environment variable;
+   it must never be committed to the repository.
+
+Django's test runner still uses in-memory SQLite because Supabase's pooler does
+not allow `CREATE DATABASE`. The deployed application itself always uses the
+hosted PostgreSQL database.
+
+## 2. Render web service
+
+1. Sign in at <https://render.com> with GitHub and choose **New → Web Service**.
+2. Connect the repository
+   `https://github.com/cardenas-469/EzyTech-Cardenas-PeterMartin-G2` and select
+   the **`main`** branch.
+3. Use these settings:
+
+   | Setting | Value |
+   |---|---|
+   | Runtime | Python 3 |
+   | Build Command | `./build.sh` |
+   | Start Command | `gunicorn config.wsgi:application --workers 2 --timeout 120` |
+   | Health Check Path | `/health/` |
+   | Instance type | Free |
+
+   `render.yaml` in the repository declares the same service, so the **New →
+   Blueprint** flow can also be used.
+
+4. Add the environment variables:
+
+   | Key | Value |
+   |---|---|
+   | `DEBUG` | `False` |
+   | `SECRET_KEY` | a long random value (Render can generate it) |
+   | `DATABASE_URL` | the Supabase session-pooler URL with `?sslmode=require` |
+   | `ALLOWED_HOSTS` | `<service-name>.onrender.com` |
+   | `CSRF_TRUSTED_ORIGINS` | `https://<service-name>.onrender.com` |
+
+   `RENDER_EXTERNAL_HOSTNAME` is supplied automatically by Render, and the
+   settings module adds it to `ALLOWED_HOSTS` and `CSRF_TRUSTED_ORIGINS` as a
+   safety net. Do not commit any of these values.
+
+5. Deploy. The build script installs `requirements.txt`, runs
+   `collectstatic`, and applies `migrate` to the hosted database.
+6. In the Render shell (or a local shell with the production `DATABASE_URL`),
+   create the demo accounts, products, and sample orders:
+   ```bash
+   python manage.py seed_demo
+   ```
+   This is idempotent and creates the accounts listed in the README.
+
+## 3. Production settings applied
+
+- `DEBUG=False` on the deployed service.
+- `SECRET_KEY` and `DATABASE_URL` come from environment variables only.
+- `ALLOWED_HOSTS` and `CSRF_TRUSTED_ORIGINS` include the Render domain.
+- WhiteNoise serves `/static/` after `collectstatic`; `STATIC_ROOT` is
+  `staticfiles/`.
+- Gunicorn is the production server; `runserver` is never used on Render.
+- HTTPS redirects, secure cookies, HSTS, `X-Content-Type-Options`, and
+  `X-Frame-Options: DENY` are enabled automatically when `DEBUG=False`.
+- Custom `403.html`, `404.html`, and `500.html` pages are registered as
+  handlers, so invalid URLs never show a debug page.
+- `/health/` checks the database connection and is exempt from the HTTPS
+  redirect so the platform health check succeeds.
+
+## 4. Verification checklist
+
+```bash
+# Public HTTPS page, no hosting login required
+curl -I https://<service-name>.onrender.com/
+
+# Custom 404 page
+curl -I https://<service-name>.onrender.com/this-page-does-not-exist
+
+# Admin/static assets
+curl -I https://<service-name>.onrender.com/static/admin/css/base.css
+```
+
+Then, in a private/incognito window:
+
+1. Log in as the customer and place an order.
+2. Log in as the admin and update the order status.
+3. Confirm the custom 404 page for an invalid URL.
+4. Confirm profile editing still works.
+
+## 5. Notes and limitations
+
+- Render's free filesystem is ephemeral. Profile photo uploads work while the
+  instance runs but are lost after a redeploy/restart. Moving media to
+  Supabase Storage or another object store is listed as future work in the SRS.
+- Free services sleep after inactivity; the first request after a sleep can be
+  slow. Open the site before submitting or demonstrating it.
+- If the database connection fails, check that the Supabase project is active
+  and that `DATABASE_URL` uses the session pooler with `sslmode=require`.
