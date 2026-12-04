@@ -1,6 +1,19 @@
-# EzyTech – Project Development 3 (PD3)
+# EzyTech – Project Development 4 (PD4)
 
-EzyTech is a Django + PostgreSQL e-commerce platform for technology products. This repository contains the Account feature from Project Development 1, the PD2 core feature (**Product Catalog & Order Management**), and the PD3 hardening work that makes the feature reliable, secure, and tested.
+EzyTech is a Django + PostgreSQL e-commerce platform for technology products. This repository contains the Account feature from Project Development 1, the PD2 core feature (**Product Catalog & Order Management**), the PD3 hardening work that makes the feature reliable, secure, and tested, and the PD4 public deployment and Final SRS.
+
+## Deployment (PD4)
+
+- **Live site:** https://ezytech-cardenas.onrender.com
+- **Hosting:** Render (Python 3.12, Gunicorn, WhiteNoise)
+- **Database:** Supabase PostgreSQL through `DATABASE_URL`
+- **Deployment guide:** [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)
+- **Final SRS:** [`docs/EzyTech-Cardenas-PeterMartin-G2-SRS.pdf`](docs/EzyTech-Cardenas-PeterMartin-G2-SRS.pdf)
+
+The deployed service runs with `DEBUG=False`, reads `SECRET_KEY` and
+`DATABASE_URL` from environment variables, serves static files with WhiteNoise,
+and applies migrations during the Render build. The `/health/` endpoint checks
+the hosted database.
 
 ## Hardening (PD3)
 
@@ -50,9 +63,11 @@ Customers can browse the product catalog, view live stock, place an order throug
 
 ## Tech Stack
 
-- Python 3.9+, Django 4.2
+- Python 3.9+ locally, Python 3.12 on Render
+- Django 4.2
 - PostgreSQL (Supabase) via `psycopg2-binary`
-- `python-dotenv` for environment variables
+- Gunicorn (production WSGI server) and WhiteNoise (static files)
+- `dj-database-url`, `python-dotenv` for environment configuration
 
 ## Setup
 
@@ -78,6 +93,9 @@ Customers can browse the product catalog, view live stock, place an order throug
    SECRET_KEY=your-django-secret-key
    DEBUG=True
    ALLOWED_HOSTS=localhost,127.0.0.1
+   # Preferred: a hosted PostgreSQL connection string (Supabase session pooler).
+   DATABASE_URL=postgresql://user:password@host:5432/postgres?sslmode=require
+   # Fallback when DATABASE_URL is not set.
    DB_NAME=your_database_name
    DB_USER=your_database_user
    DB_PASSWORD=your_database_password
@@ -112,14 +130,19 @@ Customers can browse the product catalog, view live stock, place an order throug
    ```
    Open http://127.0.0.1:8000/.
 
-## Test Accounts (Supabase development database)
+## Test Accounts (deployed demo database)
+
+The deployment uses test-only accounts with no real personal data. They are
+created by `python manage.py seed_demo`, which also adds three sample products
+and three sample orders.
 
 | Role | Username | Password |
 |---|---|---|
 | Admin | `admin.test` | `EzyTechAdmin2026!` |
 | Customer | `customer.test` | `EzyTechCustomer2026!` |
 
-> These are development-only accounts. Change or remove them before any public deployment.
+> These credentials are for the course demonstration only. Never reuse them for
+> a real account.
 
 ## Running Tests
 
@@ -133,6 +156,26 @@ python manage.py test --settings=config.settings_test
 
 Current suite: 74 tests. It covers registration/login/profile validation, role dashboards, catalog access, product CRUD permissions, duplicate product names, database constraints, checkout/stock deduction, order isolation, cross-user access blocking, CSRF enforcement, POST-only actions, invalid IDs, custom error pages, cancellation/deletion stock restoration, status transitions, filtering/search, dashboard statistics, and profile-photo validation.
 
+## Deployment Steps (PD4)
+
+The production deployment follows the full guide in
+[`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md). In summary:
+
+1. Created a free Supabase project and copied its **session pooler** connection
+   string (including `?sslmode=require`).
+2. Created a Render **Web Service** from this public repository, branch `main`,
+   build command `./build.sh`, start command
+   `gunicorn config.wsgi:application --workers 2 --timeout 120`.
+3. Set the Render environment variables `DEBUG=False`, `SECRET_KEY`,
+   `DATABASE_URL`, `ALLOWED_HOSTS`, and `CSRF_TRUSTED_ORIGINS`. No secret is
+   committed to the repository.
+4. Deployed. The build installs `requirements.txt`, runs `collectstatic`, and
+   applies all migrations to the hosted PostgreSQL database.
+5. Ran `python manage.py seed_demo` once in the Render shell to create the test
+   accounts, sample products, and sample orders.
+6. Verified HTTPS, login for both roles, checkout, admin status updates, static
+   assets, `/health/`, and the custom 404 page in an incognito window.
+
 ## Branching Workflow
 
 - `main` – stable, merged releases only
@@ -142,11 +185,15 @@ Current suite: 74 tests. It covers registration/login/profile validation, role d
 - `hardening/data-integrity` – unique names, database check constraints, row locking (PR #12)
 - `test/core-hardening` – authentication, CSRF, access-control, constraint, and URL tests (PR #13)
 - `docs/pd3-report` – completed official PD3 report and evidence screenshots (PR #14)
+- `deploy/production-settings` – production settings, Gunicorn, WhiteNoise, Render blueprint, and deployment data command (PR #16)
+- `docs/final-srs` – Final SRS and PD4 README updates (PR #18)
 
 Increment PRs: work branches → `develop`; then `develop` → `main`.
 
 ## Project Documentation
 
+- `docs/EzyTech-Cardenas-PeterMartin-G2-SRS.pdf` – Final Software Requirements Specification (PD4)
+- `docs/DEPLOYMENT.md` – Supabase + Render deployment guide
 - `docs/EzyTech-Cardenas-PeterMartin-G2-PD3.pdf` – completed official PD3 hardening report
 - `docs/EzyTech-Cardenas-PeterMartin-G2-PD3.docx` – editable PD3 report source
 - `docs/EzyTech-Cardenas-PeterMartin-G2-PD2.pdf` – completed official PD2 report with user-flow screenshots
