@@ -222,3 +222,6 @@ __marimo__/
 # Django collected static files and local uploads
 /staticfiles/
 /media/
+
+# Local deployment secrets (never committed)
+.deploy/
