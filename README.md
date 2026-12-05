@@ -35,7 +35,7 @@ Customers can browse the product catalog, view live stock, place an order throug
 - `Product`: name, description, price, stock, `created_by` (FK → `User`), created date.
 - `Order`: `user` (FK → `User`), `product` (FK → `Product`, protected), quantity, total price, status, created date.
 - Status flow: `Pending → Confirmed → Shipped → Completed`; `Pending`/`Confirmed` can be cancelled.
-- Migrations: `products/migrations/0001_initial.py`, `0002_...py`.
+- Migrations: `products/migrations/0001_initial.py`, `0002_...py`, `0003_...py`.
 
 **Backend**
 - Views/forms/URLs for product list, search, create, update, delete, checkout, order history, cancel, delete, and admin status updates.

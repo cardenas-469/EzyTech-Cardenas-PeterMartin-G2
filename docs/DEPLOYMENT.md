@@ -97,7 +97,44 @@ Then, in a private/incognito window:
 3. Confirm the custom 404 page for an invalid URL.
 4. Confirm profile editing still works.
 
-## 5. Notes and limitations
+## 5. Keep-alive (free tier)
+
+Free Supabase projects pause after a week without database activity, and free
+Render services sleep after inactivity. The deployed project keeps both awake
+with a daily Supabase `pg_cron` job that calls the health endpoint through
+`pg_net`:
+
+```sql
+create extension if not exists pg_cron;
+create extension if not exists pg_net;
+
+select cron.schedule(
+  'ezytech-keepalive',
+  '17 2 * * *',
+  $$select net.http_get(
+      'https://ezytech-cardenas.onrender.com/health/',
+      timeout_milliseconds := 60000
+  )$$
+);
+```
+
+Verify it with:
+
+```sql
+select jobid, jobname, schedule, active
+from cron.job
+where jobname = 'ezytech-keepalive';
+
+select status_code, content, error_msg
+from net._http_response
+order by id desc
+limit 5;
+```
+
+The job is only a convenience for the course demo; the application does not
+depend on it.
+
+## 6. Notes and limitations
 
 - Render's free filesystem is ephemeral. Profile photo uploads work while the
   instance runs but are lost after a redeploy/restart. Moving media to
