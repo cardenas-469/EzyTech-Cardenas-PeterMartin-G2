@@ -97,6 +97,27 @@ Then, in a private/incognito window:
 3. Confirm the custom 404 page for an invalid URL.
 4. Confirm profile editing still works.
 
+### Live verification result (12/07/2026)
+
+The deployed site at <https://ezytech-cardenas.onrender.com> was audited end to
+end. All 33 checks passed:
+
+- HTTPS page loads without a hosting-platform login.
+- `GET /health/` returns `{"status": "ok"}` with HTTP 200.
+- Anonymous catalog access redirects to `/login/`.
+- Customer login, catalog, profile, checkout, cancellation, and deletion work.
+- Checkout rejects quantities above stock and creates no order.
+- Valid checkout creates an order and reduces stock; cancellation restores it.
+- Cross-user order detail and cancellation attempts are blocked.
+- CSRF protection rejects tokenless POST requests.
+- Admin login, product CRUD, order status updates, and the Django admin work.
+- A product with order history cannot be deleted.
+- WhiteNoise serves `/static/admin/css/base.css` with HTTP 200.
+- An invalid URL returns the custom EzyTech 404 page with HTTP 404.
+
+The test accounts are listed in the README and in the Final SDD
+(`docs/EzyTech-Cardenas-PeterMartin-G2-SDD.pdf`).
+
 ## 5. Keep-alive (free tier)
 
 Free Supabase projects pause after a week without database activity, and free
@@ -138,7 +159,7 @@ depend on it.
 
 - Render's free filesystem is ephemeral. Profile photo uploads work while the
   instance runs but are lost after a redeploy/restart. Moving media to
-  Supabase Storage or another object store is listed as future work in the SRS.
+  Supabase Storage or another object store is listed as future work in the SDD.
 - Free services sleep after inactivity; the first request after a sleep can be
   slow. Open the site before submitting or demonstrating it.
 - If the database connection fails, check that the Supabase project is active

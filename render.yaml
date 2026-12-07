@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: ezytech
+    name: ezytech-cardenas
     runtime: python
     plan: free
     branch: main

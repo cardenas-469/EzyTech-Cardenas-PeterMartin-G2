@@ -1,6 +1,6 @@
 # EzyTech – Project Development 4 (PD4)
 
-EzyTech is a Django + PostgreSQL e-commerce platform for technology products. This repository contains the Account feature from Project Development 1, the PD2 core feature (**Product Catalog & Order Management**), the PD3 hardening work that makes the feature reliable, secure, and tested, and the PD4 public deployment and Final SRS.
+EzyTech is a Django + PostgreSQL e-commerce platform for technology products. This repository contains the Account feature from Project Development 1, the PD2 core feature (**Product Catalog & Order Management**), the PD3 hardening work that makes the feature reliable, secure, and tested, and the PD4 public deployment and Final SDD (which includes the final SRS).
 
 ## Deployment (PD4)
 
@@ -8,12 +8,19 @@ EzyTech is a Django + PostgreSQL e-commerce platform for technology products. Th
 - **Hosting:** Render (Python 3.12, Gunicorn, WhiteNoise)
 - **Database:** Supabase PostgreSQL through `DATABASE_URL`
 - **Deployment guide:** [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)
-- **Final SRS:** [`docs/EzyTech-Cardenas-PeterMartin-G2-SRS.pdf`](docs/EzyTech-Cardenas-PeterMartin-G2-SRS.pdf)
+- **Final SDD:** [`docs/EzyTech-Cardenas-PeterMartin-G2-SDD.pdf`](docs/EzyTech-Cardenas-PeterMartin-G2-SDD.pdf)
+- **Archived SRS draft:** [`docs/EzyTech-Cardenas-PeterMartin-G2-SRS.pdf`](docs/EzyTech-Cardenas-PeterMartin-G2-SRS.pdf)
 
 The deployed service runs with `DEBUG=False`, reads `SECRET_KEY` and
 `DATABASE_URL` from environment variables, serves static files with WhiteNoise,
 and applies migrations during the Render build. The `/health/` endpoint checks
 the hosted database.
+
+**Live verification (12/07/2026):** the public deployment passed 33/33 end-to-end
+checks: HTTPS and `/health/`, both role logins, catalog access, checkout and
+stock changes, cancellation/deletion, cross-user access blocking, admin product
+CRUD, status transitions, CSRF protection, static assets, and the custom 404
+page.
 
 ## Hardening (PD3)
 
@@ -186,13 +193,18 @@ The production deployment follows the full guide in
 - `test/core-hardening` – authentication, CSRF, access-control, constraint, and URL tests (PR #13)
 - `docs/pd3-report` – completed official PD3 report and evidence screenshots (PR #14)
 - `deploy/production-settings` – production settings, Gunicorn, WhiteNoise, Render blueprint, and deployment data command (PR #16)
-- `docs/final-srs` – Final SRS and PD4 README updates (PR #18)
+- `docs/final-srs` – draft final SRS and PD4 README updates (PR #18)
+- `docs/audit-fixes` – migration and free-tier keep-alive documentation (PR #20)
+- `docs/final-sdd` – final SDD, README, and live deployment verification (final PD4 docs PR)
 
-Increment PRs: work branches → `develop`; then `develop` → `main`.
+Increment PRs: work branches → `develop`; then `develop` → `main`. Render deploys
+from `main`, so the final SDD and README reach the live repository only after the
+`develop` → `main` release PR is merged.
 
 ## Project Documentation
 
-- `docs/EzyTech-Cardenas-PeterMartin-G2-SRS.pdf` – Final Software Requirements Specification (PD4)
+- `docs/EzyTech-Cardenas-PeterMartin-G2-SDD.pdf` – Final Software Design Document (PD4), including the final SRS
+- `docs/EzyTech-Cardenas-PeterMartin-G2-SRS.pdf` – archived SRS draft from the earlier PD4 submission
 - `docs/DEPLOYMENT.md` – Supabase + Render deployment guide
 - `docs/EzyTech-Cardenas-PeterMartin-G2-PD3.pdf` – completed official PD3 hardening report
 - `docs/EzyTech-Cardenas-PeterMartin-G2-PD3.docx` – editable PD3 report source
