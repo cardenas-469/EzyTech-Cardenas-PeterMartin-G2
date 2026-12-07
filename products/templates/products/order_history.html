@@ -1,89 +1,141 @@
 {% extends 'accounts/base.html' %}
-{% block title %}{% if is_admin %}All Orders{% else %}My Orders{% endif %}{% endblock %}
+{% load humanize %}
+{% block title %}{% if is_admin %}All Orders{% else %}My Orders{% endif %} · EzyTech{% endblock %}
 {% block content %}
-<h2>{% if is_admin %}All Orders{% else %}My Order History{% endif %}</h2>
-<p class="muted">
-  {% if is_admin %}
-    Review every customer order and update its status.
-  {% else %}
-    Track your orders. Pending orders can be cancelled, and cancelled orders can be deleted.
-  {% endif %}
-</p>
+<div class="page-head">
+  <div>
+    <p class="eyebrow">{% if is_admin %}Operations{% else %}Account{% endif %}</p>
+    <h1>{% if is_admin %}All customer orders{% else %}My order history{% endif %}</h1>
+    <p class="lede">
+      {% if is_admin %}
+        Review every customer order, change its status, and keep fulfilment moving.
+      {% else %}
+        Track your orders from pending to completed. Pending orders can be cancelled; cancelled orders can be deleted.
+      {% endif %}
+    </p>
+  </div>
+  <div class="page-head-actions">
+    <a class="btn btn-secondary" href="{% url 'product_list' %}">
+      <svg class="icon" aria-hidden="true"><use href="#icon-bag"/></svg>
+      Browse products
+    </a>
+  </div>
+</div>
 
-<div class="toolbar">
-  <form method="get">
-    <input type="search" name="q" value="{{ query }}" placeholder="Search product{% if is_admin %} or customer{% endif %}...">
+<section class="card panel order-filters" aria-label="Search and filter orders">
+  <form class="filter-form" method="get" role="search" aria-label="Search orders">
+    <label class="sr-only" for="order-search">Search orders by product{% if is_admin %} or customer{% endif %}</label>
+    <div class="search-inline">
+      <svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg>
+      <input id="order-search" type="search" name="q" value="{{ query }}" placeholder="Search product{% if is_admin %} or customer{% endif %}…" autocomplete="off">
+    </div>
     {% if status_filter %}<input type="hidden" name="status" value="{{ status_filter }}">{% endif %}
-    <button type="submit" class="btn">Search</button>
+    <button class="btn" type="submit">Search</button>
+    <a class="btn btn-secondary" href="{% url 'order_history' %}">Reset</a>
   </form>
-  <a href="{% url 'order_history' %}" class="btn secondary">Reset</a>
-</div>
 
-<div class="toolbar">
-  <a href="{% url 'order_history' %}" class="btn {% if not status_filter %}secondary{% endif %} small">All</a>
-  {% for value, label in status_choices %}
-    <a href="{% url 'order_history' %}?status={{ value }}{% if query %}&q={{ query|urlencode }}{% endif %}"
-       class="btn {% if status_filter != value %}secondary{% endif %} small">{{ label }}</a>
-  {% endfor %}
-</div>
-
-{% if orders %}
-<table>
-  <thead>
-    <tr>
-      <th>Order</th>
-      {% if is_admin %}<th>Customer</th>{% endif %}
-      <th>Product</th>
-      <th>Qty</th>
-      <th>Total</th>
-      <th>Status</th>
-      <th>Date</th>
-      <th>Actions</th>
-    </tr>
-  </thead>
-  <tbody>
-    {% for order in orders %}
-    <tr>
-      <td>#{{ order.id }}</td>
-      {% if is_admin %}<td>{{ order.user.username }}</td>{% endif %}
-      <td>{{ order.product.name }}</td>
-      <td>{{ order.quantity }}</td>
-      <td>${{ order.total_price }}</td>
-      <td><span class="badge {{ order.status }}">{{ order.status }}</span></td>
-      <td>{{ order.created_at|date:"M d, Y H:i" }}</td>
-      <td>
-        <a href="{% url 'order_detail' order.id %}" class="btn secondary small">View</a>
-        {% if is_admin %}
-          <a href="{% url 'order_status_update' order.id %}" class="btn secondary small">Update status</a>
-          <form method="post" action="{% url 'order_delete' order.id %}" class="inline-form"
-                onsubmit="return confirm('Delete order #{{ order.id }}?');">
-            {% csrf_token %}
-            <button type="submit" class="btn danger small">Delete</button>
-          </form>
-        {% else %}
-          {% if order.status == 'Pending' %}
-            <form method="post" action="{% url 'order_cancel' order.id %}" class="inline-form"
-                  onsubmit="return confirm('Cancel order #{{ order.id }}?');">
-              {% csrf_token %}
-              <button type="submit" class="btn danger small">Cancel</button>
-            </form>
-          {% elif order.status == 'Cancelled' %}
-            <form method="post" action="{% url 'order_delete' order.id %}" class="inline-form"
-                  onsubmit="return confirm('Delete cancelled order #{{ order.id }}?');">
-              {% csrf_token %}
-              <button type="submit" class="btn secondary small">Delete</button>
-            </form>
-          {% endif %}
-        {% endif %}
-      </td>
-    </tr>
+  <div class="filter-bar" role="group" aria-label="Filter orders by status">
+    <a href="{% url 'order_history' %}" class="filter-pill{% if not status_filter %} is-active{% endif %}"
+       {% if not status_filter %}aria-current="true"{% endif %}>All</a>
+    {% for value, label in status_choices %}
+      <a href="{% url 'order_history' %}?status={{ value }}{% if query %}&amp;q={{ query|urlencode }}{% endif %}"
+         class="filter-pill{% if status_filter == value %} is-active{% endif %}"
+         {% if status_filter == value %}aria-current="true"{% endif %}>{{ label }}</a>
     {% endfor %}
-  </tbody>
-</table>
-{% else %}
-  <p class="empty">
-    No orders found.
-    {% if not is_admin %} <a href="{% url 'product_list' %}">Browse products</a>.{% endif %}
-  </p>
-{% endif %}
+  </div>
+</section>
+
+<section class="table-card" aria-labelledby="orders-table-title">
+  {% if orders %}
+    <div class="table-wrap" role="region" aria-label="Orders table" tabindex="0">
+      <table class="data-table">
+        <caption id="orders-table-title" class="sr-only">
+          {% if is_admin %}All customer orders{% else %}My orders{% endif %}{% if query %} matching {{ query }}{% endif %}
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Order</th>
+            {% if is_admin %}<th scope="col">Customer</th>{% endif %}
+            <th scope="col">Product</th>
+            <th scope="col">Qty</th>
+            <th scope="col">Total</th>
+            <th scope="col">Status</th>
+            <th scope="col">Date</th>
+            <th scope="col"><span class="sr-only">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for order in orders %}
+            <tr>
+              <td>#{{ order.id }}</td>
+              {% if is_admin %}<td>{{ order.user.username }}</td>{% endif %}
+              <td class="cell-strong">{{ order.product.name }}</td>
+              <td>{{ order.quantity }}</td>
+              <td class="cell-nowrap">${{ order.total_price|floatformat:2|intcomma }}</td>
+              <td><span class="badge {{ order.status }}"><span class="badge-dot" aria-hidden="true"></span>{{ order.status }}</span></td>
+              <td class="cell-date muted">
+                <time datetime="{{ order.created_at|date:'c' }}">
+                  {{ order.created_at|date:"M d, Y" }}<span class="date-time">{{ order.created_at|date:"H:i" }}</span>
+                </time>
+              </td>
+              <td class="cell-actions">
+                <a href="{% url 'order_detail' order.id %}" class="btn btn-secondary btn-sm" title="View order #{{ order.id }}">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-eye"/></svg>
+                  <span class="sr-only">View</span>
+                </a>
+                {% if is_admin %}
+                  <a href="{% url 'order_status_update' order.id %}" class="btn btn-secondary btn-sm" title="Update status for order #{{ order.id }}">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-truck"/></svg>
+                    <span class="sr-only">Update status</span>
+                  </a>
+                  <form method="post" action="{% url 'order_delete' order.id %}" class="inline-form"
+                        onsubmit="return confirm('Delete order #{{ order.id }}?');">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger btn-sm" title="Delete order #{{ order.id }}">
+                      <svg class="icon" aria-hidden="true"><use href="#icon-trash"/></svg>
+                      <span class="sr-only">Delete</span>
+                    </button>
+                  </form>
+                {% else %}
+                  {% if order.status == 'Pending' %}
+                    <form method="post" action="{% url 'order_cancel' order.id %}" class="inline-form"
+                          onsubmit="return confirm('Cancel order #{{ order.id }}?');">
+                      {% csrf_token %}
+                      <button type="submit" class="btn btn-danger btn-sm">Cancel</button>
+                    </form>
+                  {% elif order.status == 'Cancelled' %}
+                    <form method="post" action="{% url 'order_delete' order.id %}" class="inline-form"
+                          onsubmit="return confirm('Delete cancelled order #{{ order.id }}?');">
+                      {% csrf_token %}
+                      <button type="submit" class="btn btn-secondary btn-sm">Delete</button>
+                    </form>
+                  {% endif %}
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="empty-state is-inset">
+      <span class="empty-icon"><svg class="icon" aria-hidden="true"><use href="#icon-receipt"/></svg></span>
+      <h3>No orders found</h3>
+      <p>
+        {% if query or status_filter %}
+          Try a different keyword or clear the active status filter.
+        {% elif is_admin %}
+          No customer orders have been placed yet.
+        {% else %}
+          You have not placed an order yet.
+        {% endif %}
+      </p>
+      {% if query or status_filter %}
+        <a class="btn btn-secondary" href="{% url 'order_history' %}">Reset filters</a>
+      {% elif not is_admin %}
+        <a class="btn" href="{% url 'product_list' %}">Browse products</a>
+      {% endif %}
+    </div>
+  {% endif %}
+</section>
 {% endblock %}

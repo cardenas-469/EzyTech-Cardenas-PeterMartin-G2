@@ -1,13 +1,38 @@
 {% extends 'accounts/base.html' %}
-{% block title %}Delete Product{% endblock %}
+{% block title %}Delete Product · EzyTech{% endblock %}
 {% block content %}
-<h2>Delete Product</h2>
-<p>Are you sure you want to delete <strong>{{ product.name }}</strong>?</p>
-<p class="muted">Products that already have orders cannot be deleted, so order history stays intact.</p>
+<div class="page-head">
+  <div>
+    <p class="eyebrow">Admin &middot; Catalog</p>
+    <h1>Delete product</h1>
+    <p class="lede">This action removes the listing from the catalog.</p>
+  </div>
+  <div class="page-head-actions">
+    <a class="btn btn-secondary" href="{% url 'product_list' %}">
+      <svg class="icon" aria-hidden="true"><use href="#icon-arrow-left"/></svg>
+      Back to catalog
+    </a>
+  </div>
+</div>
 
-<form method="post">
-  {% csrf_token %}
-  <button type="submit" class="btn danger">Yes, delete product</button>
-  <a href="{% url 'product_list' %}" class="btn secondary">Cancel</a>
-</form>
+<div class="card panel form-panel">
+  <div class="callout callout-danger">
+    <span class="callout-icon"><svg class="icon" aria-hidden="true"><use href="#icon-alert"/></svg></span>
+    <div>
+      <h2>Are you sure you want to delete &ldquo;{{ product.name }}&rdquo;?</h2>
+      <p>Products that already have orders cannot be deleted, so order history stays intact. If this product has order history, the deletion will be blocked.</p>
+    </div>
+  </div>
+
+  <form method="post">
+    {% csrf_token %}
+    <div class="form-actions is-flush">
+      <button type="submit" class="btn btn-danger">
+        <svg class="icon" aria-hidden="true"><use href="#icon-trash"/></svg>
+        Yes, delete product
+      </button>
+      <a href="{% url 'product_list' %}" class="btn btn-secondary">Cancel</a>
+    </div>
+  </form>
+</div>
 {% endblock %}

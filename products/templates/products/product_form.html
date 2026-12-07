@@ -1,13 +1,44 @@
 {% extends 'accounts/base.html' %}
-{% block title %}{% if is_edit %}Edit Product{% else %}Add Product{% endif %}{% endblock %}
+{% block title %}{% if is_edit %}Edit Product{% else %}Add Product{% endif %} · EzyTech{% endblock %}
 {% block content %}
-<h2>{% if is_edit %}Edit Product{% else %}Add New Product{% endif %}</h2>
-<p class="muted">Only administrators can create and manage products.</p>
+<div class="page-head">
+  <div>
+    <p class="eyebrow">Admin &middot; Catalog</p>
+    <h1>{% if is_edit %}Edit product{% else %}Add a new product{% endif %}</h1>
+    <p class="lede">
+      {% if is_edit %}
+        Update the listing details for {{ product.name }}. Changes appear in the catalog immediately.
+      {% else %}
+        Create a listing with a clear name, accurate pricing, and live stock.
+      {% endif %}
+    </p>
+  </div>
+  <div class="page-head-actions">
+    <a class="btn btn-secondary" href="{% url 'product_list' %}">
+      <svg class="icon" aria-hidden="true"><use href="#icon-arrow-left"/></svg>
+      Back to catalog
+    </a>
+  </div>
+</div>
 
-<form method="post" novalidate>
-  {% csrf_token %}
-  {{ form.as_p }}
-  <button type="submit" class="btn">{% if is_edit %}Save Changes{% else %}Save Product{% endif %}</button>
-  <a href="{% url 'product_list' %}" class="btn secondary">Cancel</a>
-</form>
+<div class="card panel form-panel">
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% for field in form %}
+      <div class="field">
+        {{ field.label_tag }}
+        {{ field }}
+        {% if field.help_text %}<div class="helptext">{{ field.help_text }}</div>{% endif %}
+        {% for error in field.errors %}<p class="err">{{ error }}</p>{% endfor %}
+      </div>
+    {% endfor %}
+    <div class="form-actions">
+      <button type="submit" class="btn">
+        <svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg>
+        {% if is_edit %}Save Changes{% else %}Save Product{% endif %}
+      </button>
+      <a href="{% url 'product_list' %}" class="btn btn-secondary">Cancel</a>
+    </div>
+  </form>
+</div>
 {% endblock %}

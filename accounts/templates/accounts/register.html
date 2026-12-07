@@ -1,18 +1,28 @@
 {% extends 'accounts/base.html' %}
-{% block title %}Register{% endblock %}
+{% block title %}Create account · EzyTech{% endblock %}
+{% block body_class %}auth-page{% endblock %}
 {% block content %}
-<h2>Create an account</h2>
-<form method="post">
-  {% csrf_token %}
-  {% for field in form %}
-    <div class="field">
-      {{ field.label_tag }}
-      {{ field }}
-      {% if field.help_text %}<div class="helptext">{{ field.help_text }}</div>{% endif %}
-      {% for error in field.errors %}<p class="err">{{ error }}</p>{% endfor %}
-    </div>
-  {% endfor %}
-  <button class="btn" type="submit">Register</button>
-</form>
-<p>Already have an account? <a href="{% url 'login' %}">Login</a></p>
+<div class="auth-shell">
+  {% include 'accounts/_auth_aside.html' with auth_eyebrow="New account" auth_title="Your next upgrade starts here." auth_text="Create a customer account to order technology products and track fulfilment in one place." %}
+
+  <section class="auth-panel" aria-labelledby="register-title">
+    <h2 id="register-title">Create an account</h2>
+    <p>It takes less than a minute. Fields marked with an asterisk are required.</p>
+
+    <form class="auth-form" method="post" novalidate>
+      {% csrf_token %}
+      {% for field in form %}
+        <div class="field">
+          {{ field.label_tag }}
+          {{ field }}
+          {% if field.help_text %}<div class="helptext">{{ field.help_text }}</div>{% endif %}
+          {% for error in field.errors %}<p class="err">{{ error }}</p>{% endfor %}
+        </div>
+      {% endfor %}
+      <button class="btn btn-accent btn-block" type="submit">Create account</button>
+    </form>
+
+    <p class="auth-switch">Already have an account? <a href="{% url 'login' %}">Log in</a></p>
+  </section>
+</div>
 {% endblock %}

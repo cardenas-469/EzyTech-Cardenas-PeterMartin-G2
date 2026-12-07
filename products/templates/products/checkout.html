@@ -1,17 +1,76 @@
 {% extends 'accounts/base.html' %}
-{% block title %}Checkout{% endblock %}
+{% load humanize %}
+{% block title %}Checkout · EzyTech{% endblock %}
 {% block content %}
-<h2>Checkout: {{ product.name }}</h2>
-<p>{{ product.description }}</p>
-<p>
-  Price: <strong>${{ product.price }}</strong> |
-  Available stock: <strong>{{ product.stock }}</strong>
-</p>
+<div class="page-head">
+  <div>
+    <p class="eyebrow">Checkout</p>
+    <h1>Complete your order</h1>
+    <p class="lede">Confirm the quantity below. Stock is reserved atomically the moment your order is placed.</p>
+  </div>
+  <div class="page-head-actions">
+    <a class="btn btn-secondary" href="{% url 'product_list' %}">
+      <svg class="icon" aria-hidden="true"><use href="#icon-arrow-left"/></svg>
+      Back to catalog
+    </a>
+  </div>
+</div>
 
-<form method="post" novalidate>
-  {% csrf_token %}
-  {{ form.as_p }}
-  <button type="submit" class="btn">Confirm Order</button>
-  <a href="{% url 'product_list' %}" class="btn secondary">Back to Catalog</a>
-</form>
+<div class="checkout-grid">
+  <section class="card panel" aria-labelledby="checkout-product-title">
+    <div class="checkout-product">
+      <span class="product-monogram" aria-hidden="true">{{ product.name|slice:":1"|upper }}</span>
+      <div>
+        <h2 id="checkout-product-title">{{ product.name }}</h2>
+        <p class="muted">{{ product.description }}</p>
+      </div>
+    </div>
+
+    <table class="detail-table">
+      <tbody>
+        <tr><th scope="row">Unit price</th><td>${{ product.price|floatformat:2|intcomma }}</td></tr>
+        <tr><th scope="row">Available stock</th><td>{{ product.stock }} item{{ product.stock|pluralize }}</td></tr>
+        <tr>
+          <th scope="row">Availability</th>
+          <td>
+            {% if product.in_stock %}
+              <span class="stock-pill in-stock"><span class="dot" aria-hidden="true"></span>Ready to ship</span>
+            {% else %}
+              <span class="stock-pill out-of-stock"><span class="dot" aria-hidden="true"></span>Out of stock</span>
+            {% endif %}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <form method="post" class="checkout-form" novalidate>
+      {% csrf_token %}
+      {% for field in form %}
+        <div class="field">
+          {{ field.label_tag }}
+          {{ field }}
+          {% if field.help_text %}<div class="helptext">{{ field.help_text }}</div>{% endif %}
+          {% for error in field.errors %}<p class="err">{{ error }}</p>{% endfor %}
+        </div>
+      {% endfor %}
+      <div class="form-actions">
+        <button type="submit" class="btn btn-accent">
+          <svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg>
+          Confirm Order
+        </button>
+        <a href="{% url 'product_list' %}" class="btn btn-secondary">Keep browsing</a>
+      </div>
+    </form>
+  </section>
+
+  <aside class="card panel order-side" aria-labelledby="checkout-help-title">
+    <h2 id="checkout-help-title">Before you confirm</h2>
+    <ul class="check-list">
+      <li><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg>Quantity must be between 1 and the available stock.</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#icon-package"/></svg>Stock is reserved immediately, so it cannot be oversold.</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#icon-clock"/></svg>Pending orders can be cancelled from your order history.</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#icon-truck"/></svg>Status moves from Pending to Confirmed, Shipped, and Completed.</li>
+    </ul>
+  </aside>
+</div>
 {% endblock %}

@@ -1,0 +1,24 @@
+<aside class="auth-aside">
+  <a class="brand auth-brand" href="{% url 'login' %}">
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+      <rect width="32" height="32" rx="9" fill="#0F172A"/>
+      <path d="M8.5 9.5h11.2v3.3h-7.2v2.3h6.2v3.3h-6.2v2.4h7.2V24H8.5z" fill="#FFFFFF"/>
+      <circle cx="23.8" cy="9.9" r="2.4" fill="#38BDF8"/>
+    </svg>
+    <span class="brand-name">EzyTech<small>Technology store</small></span>
+  </a>
+
+  <div>
+    <p class="eyebrow">{{ auth_eyebrow }}</p>
+    <h1>{{ auth_title }}</h1>
+    <p class="lede">{{ auth_text }}</p>
+  </div>
+
+  <ul class="auth-points">
+    <li><svg class="icon" aria-hidden="true"><use href="#icon-package"/></svg>Live stock across the full catalog</li>
+    <li><svg class="icon" aria-hidden="true"><use href="#icon-truck"/></svg>Clear order and fulfilment tracking</li>
+    <li><svg class="icon" aria-hidden="true"><use href="#icon-shield"/></svg>Role-based access for customers and admins</li>
+  </ul>
+
+  <p class="auth-foot">Live stock &middot; Secure checkout &middot; Order tracking</p>
+</aside>

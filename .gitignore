@@ -225,3 +225,6 @@ __marimo__/
 
 # Local deployment secrets (never committed)
 .deploy/
+
+# Local agent tooling and installed skills
+.opencode/

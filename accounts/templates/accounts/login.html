@@ -1,15 +1,35 @@
 {% extends 'accounts/base.html' %}
-{% block title %}Login{% endblock %}
+{% block title %}Log in · EzyTech{% endblock %}
+{% block body_class %}auth-page{% endblock %}
 {% block content %}
-<h2>Login</h2>
-{% if form.errors %}
-  <div class="msg error">Invalid username or password. Please try again.</div>
-{% endif %}
-<form method="post">
-  {% csrf_token %}
-  <div class="field"><label>Username</label>{{ form.username }}</div>
-  <div class="field"><label>Password</label>{{ form.password }}</div>
-  <button class="btn" type="submit">Login</button>
-</form>
-<p>No account? <a href="{% url 'register' %}">Register here</a></p>
+<div class="auth-shell">
+  {% include 'accounts/_auth_aside.html' with auth_eyebrow="Welcome back" auth_title="Technology, handled end to end." auth_text="Sign in to browse the catalog, place orders, and follow every delivery from pending to completed." %}
+
+  <section class="auth-panel" aria-labelledby="login-title">
+    <h2 id="login-title">Log in to your account</h2>
+    <p>Enter the credentials you registered with.</p>
+
+    {% if form.errors %}
+      <div class="msg error" role="alert">
+        <svg class="icon" aria-hidden="true"><use href="#icon-alert"/></svg>
+        <span>Invalid username or password. Please try again.</span>
+      </div>
+    {% endif %}
+
+    <form class="auth-form" method="post">
+      {% csrf_token %}
+      <div class="field">
+        <label for="{{ form.username.id_for_label }}">Username</label>
+        {{ form.username }}
+      </div>
+      <div class="field">
+        <label for="{{ form.password.id_for_label }}">Password</label>
+        {{ form.password }}
+      </div>
+      <button class="btn btn-accent btn-block" type="submit">Log in</button>
+    </form>
+
+    <p class="auth-switch">No account yet? <a href="{% url 'register' %}">Create one</a></p>
+  </section>
+</div>
 {% endblock %}
