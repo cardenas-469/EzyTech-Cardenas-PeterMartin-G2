@@ -1,54 +1,133 @@
 {% extends 'accounts/base.html' %}
-{% block title %}Product Catalog{% endblock %}
+{% load humanize %}
+{% block title %}Product Catalog · EzyTech{% endblock %}
 {% block content %}
-<h2>Product Catalog</h2>
+<section class="hero">
+  <div class="hero-copy">
+    {% if user.role == 'admin' %}
+      <p class="eyebrow">Catalog management</p>
+      <h1>Keep the catalog sharp.</h1>
+      <p class="lede">Create products, update pricing and stock, and keep every listing accurate for your customers.</p>
+      <div class="hero-actions">
+        <a class="btn btn-accent" href="{% url 'product_create' %}">
+          <svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg>
+          Add product
+        </a>
+        <a class="btn btn-secondary" href="{% url 'order_history' %}">
+          <svg class="icon" aria-hidden="true"><use href="#icon-receipt"/></svg>
+          Review orders
+        </a>
+      </div>
+    {% else %}
+      <p class="eyebrow">EzyTech technology store</p>
+      <h1>Premium technology, ready to ship.</h1>
+      <p class="lede">Browse verified inventory with live stock counts, transparent pricing, and checkout that takes under a minute.</p>
+    {% endif %}
 
-<div class="toolbar">
-  <form method="get">
-    <input type="search" name="q" value="{{ query }}" placeholder="Search products...">
-    <button type="submit" class="btn">Search</button>
-    {% if query %}<a href="{% url 'product_list' %}" class="btn secondary">Clear</a>{% endif %}
-  </form>
+    <form class="searchbar" method="get" role="search" aria-label="Search the product catalog">
+      <label class="sr-only" for="product-search">Search products by name or description</label>
+      <div class="field-icon">
+        <svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg>
+        <input id="product-search" type="search" name="q" value="{{ query }}" placeholder="Search by name or description…" autocomplete="off">
+      </div>
+      <button class="btn btn-accent" type="submit">Search</button>
+      {% if query %}
+        <a class="btn btn-secondary" href="{% url 'product_list' %}">Clear</a>
+      {% endif %}
+    </form>
+
+    {% if user.role == 'admin' %}
+      <ul class="hero-trust">
+        <li><svg class="icon" aria-hidden="true"><use href="#icon-shield"/></svg>Role-protected actions</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#icon-package"/></svg>Live inventory</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#icon-receipt"/></svg>Order oversight</li>
+      </ul>
+    {% else %}
+      <ul class="hero-trust">
+        <li><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg>Live stock counts</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#icon-truck"/></svg>Order tracking</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#icon-shield"/></svg>Secure checkout</li>
+      </ul>
+    {% endif %}
+  </div>
+</section>
+
+<div class="catalog-toolbar">
+  <p class="muted">
+    {% with total=products|length %}
+      {{ total }} product{{ total|pluralize }}{% if query %} matching &ldquo;{{ query }}&rdquo;{% endif %}
+    {% endwith %}
+  </p>
   {% if user.role == 'admin' %}
-    <a href="{% url 'product_create' %}" class="btn">+ Add Product</a>
+    <a class="btn btn-secondary btn-sm" href="{% url 'product_create' %}">
+      <svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg>
+      Add product
+    </a>
   {% endif %}
 </div>
 
+<h2 class="sr-only">Product results</h2>
 {% if products %}
-  <div class="grid">
+  <div class="catalog-grid">
     {% for product in products %}
-      <div class="card">
-        <h3>{{ product.name }}</h3>
-        <p>{{ product.description }}</p>
-        <p><strong>${{ product.price }}</strong></p>
-        <p class="muted">
-          {% if product.in_stock %}
-            In stock: {{ product.stock }}
+      <article class="product-card">
+        <div class="product-media">
+          <span class="product-monogram" aria-hidden="true">{{ product.name|slice:":1"|upper }}</span>
+          {% if product.stock == 0 %}
+            <span class="stock-pill out-of-stock"><span class="dot" aria-hidden="true"></span>Out of stock</span>
+          {% elif product.stock <= 5 %}
+            <span class="stock-pill low-stock"><span class="dot" aria-hidden="true"></span>Low stock &middot; {{ product.stock }} left</span>
           {% else %}
-            <span class="err">Out of stock</span>
-          {% endif %}
-        </p>
-        <div class="actions">
-          {% if product.in_stock %}
-            <a href="{% url 'order_checkout' product.id %}" class="btn">Order now</a>
-          {% else %}
-            <span class="btn disabled" aria-disabled="true">Unavailable</span>
-          {% endif %}
-          {% if user.role == 'admin' %}
-            <a href="{% url 'product_update' product.id %}" class="btn secondary small">Edit</a>
-            <a href="{% url 'product_delete' product.id %}" class="btn danger small">Delete</a>
+            <span class="stock-pill in-stock"><span class="dot" aria-hidden="true"></span>In stock &middot; {{ product.stock }}</span>
           {% endif %}
         </div>
-      </div>
+        <div class="product-body">
+          <h3>{{ product.name }}</h3>
+          <p class="product-desc">{{ product.description }}</p>
+          <p class="product-price">${{ product.price|floatformat:2|intcomma }}<span>per unit</span></p>
+          <div class="product-actions">
+            {% if product.in_stock %}
+              <a class="btn btn-accent" href="{% url 'order_checkout' product.id %}">
+                Order now
+                <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg>
+              </a>
+            {% else %}
+              <span class="btn" aria-disabled="true">Unavailable</span>
+            {% endif %}
+            {% if user.role == 'admin' %}
+              <a class="btn btn-secondary btn-sm" href="{% url 'product_update' product.id %}">
+                <svg class="icon" aria-hidden="true"><use href="#icon-edit"/></svg>
+                Edit
+              </a>
+              <a class="btn btn-danger btn-sm" href="{% url 'product_delete' product.id %}">
+                <svg class="icon" aria-hidden="true"><use href="#icon-trash"/></svg>
+                Delete
+              </a>
+            {% endif %}
+          </div>
+        </div>
+      </article>
     {% endfor %}
   </div>
 {% else %}
-  <p class="empty">
+  <div class="empty-state">
+    <span class="empty-icon"><svg class="icon" aria-hidden="true"><use href="#icon-bag"/></svg></span>
+    <h3>{% if query %}No matching products{% else %}The catalog is empty{% endif %}</h3>
+    <p>
+      {% if query %}
+        Nothing matched &ldquo;{{ query }}&rdquo;. Try a shorter keyword or clear the search.
+      {% else %}
+        No products are available yet.{% if user.role == 'admin' %} Add the first product to open the store.{% endif %}
+      {% endif %}
+    </p>
     {% if query %}
-      No products match "{{ query }}".
-    {% else %}
-      No products are available yet.
+      <a class="btn btn-secondary" href="{% url 'product_list' %}">Clear search</a>
+    {% elif user.role == 'admin' %}
+      <a class="btn" href="{% url 'product_create' %}">
+        <svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg>
+        Add product
+      </a>
     {% endif %}
-  </p>
+  </div>
 {% endif %}
 {% endblock %}

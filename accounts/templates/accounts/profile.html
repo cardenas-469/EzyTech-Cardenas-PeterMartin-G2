@@ -1,14 +1,69 @@
 {% extends 'accounts/base.html' %}
-{% block title %}My Profile{% endblock %}
+{% block title %}My Profile · EzyTech{% endblock %}
 {% block content %}
-<h2>My Profile</h2>
-{% if profile_user.profile_photo %}
-  <img class="avatar" src="{{ profile_user.profile_photo.url }}" alt="Profile photo">
-{% endif %}
-<p><strong>Username:</strong> {{ profile_user.username }}</p>
-<p><strong>Name:</strong> {{ profile_user.first_name }} {{ profile_user.last_name }}</p>
-<p><strong>Email:</strong> {{ profile_user.email }}</p>
-<p><strong>Contact number:</strong> {{ profile_user.contact_number|default:"Not set" }}</p>
-<p><strong>Role:</strong> {{ profile_user.get_role_display }}</p>
-<a class="btn" href="{% url 'edit_profile' %}">Edit profile</a>
+<div class="page-head">
+  <div>
+    <p class="eyebrow">My Profile</p>
+    <h1>Account details</h1>
+    <p class="lede">Review the information attached to your EzyTech account.</p>
+  </div>
+  <div class="page-head-actions">
+    <a class="btn" href="{% url 'edit_profile' %}">
+      <svg class="icon" aria-hidden="true"><use href="#icon-edit"/></svg>
+      Edit profile
+    </a>
+  </div>
+</div>
+
+<div class="profile-grid">
+  <aside class="card profile-card">
+    {% if profile_user.profile_photo %}
+      <img class="profile-avatar" src="{{ profile_user.profile_photo.url }}" alt="Profile photo of {{ profile_user.username }}">
+    {% else %}
+      <span class="profile-initials" aria-hidden="true">{{ profile_user.username|slice:":1"|upper }}</span>
+    {% endif %}
+    <h2>{{ profile_user.get_full_name|default:profile_user.username }}</h2>
+    <p class="profile-handle">@{{ profile_user.username }}</p>
+    <span class="badge {% if profile_user.role == 'admin' %}Role-Admin{% else %}Completed{% endif %}">
+      <span class="badge-dot" aria-hidden="true"></span>
+      {{ profile_user.get_role_display }}
+    </span>
+    <a class="btn btn-secondary btn-block" href="{% url 'edit_profile' %}">
+      <svg class="icon" aria-hidden="true"><use href="#icon-edit"/></svg>
+      Edit profile
+    </a>
+  </aside>
+
+  <section class="card panel" aria-labelledby="account-details-title">
+    <div class="panel-head">
+      <h2 id="account-details-title">Contact and account</h2>
+    </div>
+    <dl class="profile-facts">
+      <div class="profile-fact">
+        <dt>Username</dt>
+        <dd>{{ profile_user.username }}</dd>
+      </div>
+      <div class="profile-fact">
+        <dt>Full name</dt>
+        <dd>{{ profile_user.first_name }} {{ profile_user.last_name }}</dd>
+      </div>
+      <div class="profile-fact">
+        <dt>Email</dt>
+        <dd>{{ profile_user.email }}</dd>
+      </div>
+      <div class="profile-fact">
+        <dt>Contact number</dt>
+        <dd>{{ profile_user.contact_number|default:"Not set" }}</dd>
+      </div>
+      <div class="profile-fact">
+        <dt>Role</dt>
+        <dd>{{ profile_user.get_role_display }}</dd>
+      </div>
+      <div class="profile-fact">
+        <dt>Date joined</dt>
+        <dd>{{ profile_user.date_joined|date:"M d, Y" }}</dd>
+      </div>
+    </dl>
+  </section>
+</div>
 {% endblock %}

@@ -79,7 +79,9 @@ INSTALLED_APPS = [
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
-    'django.contrib.staticfiles','accounts',
+    'django.contrib.staticfiles',
+    'django.contrib.humanize',
+    'accounts',
 ]
 
 MIDDLEWARE = [
@@ -190,15 +192,23 @@ USE_TZ = True
 
 STATIC_URL = '/static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
+STATICFILES_DIRS = [BASE_DIR / 'static']
 
 # WhiteNoise compresses and fingerprints collected static files. The hashed
-# names let browsers cache assets safely.
+# names let browsers cache assets safely. Local development and tests read the
+# source files directly so they never depend on a collected manifest.
+STATICFILES_BACKEND = (
+    'django.contrib.staticfiles.storage.StaticFilesStorage'
+    if DEBUG or RUNNING_TESTS
+    else 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+)
+
 STORAGES = {
     'default': {
         'BACKEND': 'django.core.files.storage.FileSystemStorage',
     },
     'staticfiles': {
-        'BACKEND': 'whitenoise.storage.CompressedManifestStaticFilesStorage',
+        'BACKEND': STATICFILES_BACKEND,
     },
 }
 

@@ -1,43 +1,110 @@
 {% extends 'accounts/base.html' %}
-{% block title %}Customer Dashboard{% endblock %}
+{% load humanize %}
+{% block title %}Customer Dashboard · EzyTech{% endblock %}
 {% block content %}
-<h2>Customer Dashboard</h2>
-<p>Welcome, {{ user.first_name|default:user.username }}. You are logged in as a <strong>Customer</strong>.</p>
-
-<div class="stats">
-  <div class="stat"><div class="value">{{ order_count }}</div><div class="label">Total orders</div></div>
-  <div class="stat"><div class="value">{{ pending_count }}</div><div class="label">Pending orders</div></div>
-  <div class="stat"><div class="value">{{ completed_count }}</div><div class="label">Completed orders</div></div>
-  <div class="stat"><div class="value">${{ total_spent }}</div><div class="label">Total spent</div></div>
+<div class="page-head">
+  <div>
+    <p class="eyebrow">Customer Dashboard</p>
+    <h1>Welcome back, {{ user.first_name|default:user.username }}</h1>
+    <p class="lede">You are signed in as a Customer. Review your order activity, then explore the catalog for your next upgrade.</p>
+  </div>
+  <div class="page-head-actions">
+    <a class="btn" href="{% url 'product_list' %}">
+      <svg class="icon" aria-hidden="true"><use href="#icon-bag"/></svg>
+      Browse products
+    </a>
+  </div>
 </div>
 
-<h3 class="section-title">Quick links</h3>
-<ul>
-  <li><a href="{% url 'product_list' %}">Browse products</a></li>
-  <li><a href="{% url 'order_history' %}">My orders</a></li>
-  <li><a href="{% url 'profile' %}">My profile</a></li>
-</ul>
+<section class="stats" aria-label="Order statistics">
+  <div class="stat">
+    <span class="stat-icon"><svg class="icon" aria-hidden="true"><use href="#icon-receipt"/></svg></span>
+    <span class="stat-body">
+      <span class="stat-value">{{ order_count }}</span>
+      <span class="stat-label">Total orders</span>
+    </span>
+  </div>
+  <div class="stat is-warning">
+    <span class="stat-icon"><svg class="icon" aria-hidden="true"><use href="#icon-clock"/></svg></span>
+    <span class="stat-body">
+      <span class="stat-value">{{ pending_count }}</span>
+      <span class="stat-label">Pending orders</span>
+    </span>
+  </div>
+  <div class="stat is-success">
+    <span class="stat-icon"><svg class="icon" aria-hidden="true"><use href="#icon-check-circle"/></svg></span>
+    <span class="stat-body">
+      <span class="stat-value">{{ completed_count }}</span>
+      <span class="stat-label">Completed orders</span>
+    </span>
+  </div>
+  <div class="stat">
+    <span class="stat-icon"><svg class="icon" aria-hidden="true"><use href="#icon-wallet"/></svg></span>
+    <span class="stat-body">
+      <span class="stat-value">${{ total_spent|floatformat:2|intcomma }}</span>
+      <span class="stat-label">Total spent</span>
+    </span>
+  </div>
+</section>
 
-<h3 class="section-title">Recent orders</h3>
-{% if recent_orders %}
-<table>
-  <thead>
-    <tr><th>Order</th><th>Product</th><th>Qty</th><th>Total</th><th>Status</th><th></th></tr>
-  </thead>
-  <tbody>
-    {% for order in recent_orders %}
-    <tr>
-      <td>#{{ order.id }}</td>
-      <td>{{ order.product.name }}</td>
-      <td>{{ order.quantity }}</td>
-      <td>${{ order.total_price }}</td>
-      <td><span class="badge {{ order.status }}">{{ order.status }}</span></td>
-      <td><a href="{% url 'order_detail' order.id %}">View</a></td>
-    </tr>
-    {% endfor %}
-  </tbody>
-</table>
-{% else %}
-  <p class="empty">You have not placed any orders yet. <a href="{% url 'product_list' %}">Browse products</a>.</p>
-{% endif %}
+<section aria-labelledby="quick-links-title">
+  <h2 class="section-title" id="quick-links-title">
+    <svg class="icon" aria-hidden="true"><use href="#icon-layers"/></svg>
+    Quick links
+  </h2>
+  <div class="action-grid">
+    <a class="action-card" href="{% url 'product_list' %}">
+      <span class="action-icon"><svg class="icon" aria-hidden="true"><use href="#icon-bag"/></svg></span>
+      <span class="action-text"><strong>Browse products</strong><span>See live stock and pricing</span></span>
+      <svg class="icon" aria-hidden="true"><use href="#icon-chevron-right"/></svg>
+    </a>
+    <a class="action-card" href="{% url 'order_history' %}">
+      <span class="action-icon"><svg class="icon" aria-hidden="true"><use href="#icon-receipt"/></svg></span>
+      <span class="action-text"><strong>My orders</strong><span>Track, cancel, or clean up orders</span></span>
+      <svg class="icon" aria-hidden="true"><use href="#icon-chevron-right"/></svg>
+    </a>
+    <a class="action-card" href="{% url 'profile' %}">
+      <span class="action-icon"><svg class="icon" aria-hidden="true"><use href="#icon-user"/></svg></span>
+      <span class="action-text"><strong>My profile</strong><span>Update your contact details</span></span>
+      <svg class="icon" aria-hidden="true"><use href="#icon-chevron-right"/></svg>
+    </a>
+  </div>
+</section>
+
+<section class="table-card" aria-labelledby="recent-orders-title">
+  {% if recent_orders %}
+    <div class="table-wrap" role="region" aria-label="Recent orders" tabindex="0">
+      <table class="data-table">
+        <caption id="recent-orders-title" class="sr-only">Recent orders</caption>
+        <thead>
+          <tr>
+            <th scope="col">Order</th>
+            <th scope="col">Product</th>
+            <th scope="col">Qty</th>
+            <th scope="col">Total</th>
+            <th scope="col">Status</th>
+            <th scope="col"><span class="sr-only">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for order in recent_orders %}
+            <tr>
+              <td class="cell-strong">#{{ order.id }}</td>
+              <td>{{ order.product.name }}</td>
+              <td>{{ order.quantity }}</td>
+              <td class="cell-nowrap">${{ order.total_price|floatformat:2|intcomma }}</td>
+              <td><span class="badge {{ order.status }}"><span class="badge-dot" aria-hidden="true"></span>{{ order.status }}</span></td>
+              <td class="cell-actions"><a class="btn btn-secondary btn-sm" href="{% url 'order_detail' order.id %}">View</a></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="table-empty">
+      <p><strong>Recent orders</strong></p>
+      <p>You have not placed any orders yet. <a href="{% url 'product_list' %}">Browse products</a> to get started.</p>
+    </div>
+  {% endif %}
+</section>
 {% endblock %}

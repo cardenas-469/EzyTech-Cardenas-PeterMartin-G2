@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}EzyTech{% endblock %}</title>
+  <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Rubik:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body class="error-page">
+  <main class="error-card">
+    <a class="error-brand" href="{% url 'home' %}">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <rect width="32" height="32" rx="9" fill="#0F172A"/>
+        <path d="M8.5 9.5h11.2v3.3h-7.2v2.3h6.2v3.3h-6.2v2.4h7.2V24H8.5z" fill="#FFFFFF"/>
+        <circle cx="23.8" cy="9.9" r="2.4" fill="#38BDF8"/>
+      </svg>
+      EzyTech
+    </a>
+    <p class="error-code">{% block code %}404{% endblock %}</p>
+    <h1>{% block heading %}Page not found{% endblock %}</h1>
+    <p>{% block message %}The page or record you requested does not exist.{% endblock %}</p>
+    {% block extra %}{% endblock %}
+    <div class="error-actions">
+      {% block actions %}
+        <a class="btn" href="{% url 'home' %}">Go to dashboard</a>
+        <a class="btn btn-secondary" href="{% url 'product_list' %}">Browse products</a>
+      {% endblock %}
+    </div>
+  </main>
+</body>
+</html>

@@ -1,17 +1,38 @@
 {% extends 'accounts/base.html' %}
-{% block title %}Edit Profile{% endblock %}
+{% block title %}Edit Profile · EzyTech{% endblock %}
 {% block content %}
-<h2>Edit Profile</h2>
-<form method="post" enctype="multipart/form-data">
-  {% csrf_token %}
-  {% for field in form %}
-    <div class="field">
-      {{ field.label_tag }}
-      {{ field }}
-      {% for error in field.errors %}<p class="err">{{ error }}</p>{% endfor %}
+<div class="page-head">
+  <div>
+    <p class="eyebrow">My Profile</p>
+    <h1>Edit profile</h1>
+    <p class="lede">Keep your contact details current so order updates reach the right place.</p>
+  </div>
+  <div class="page-head-actions">
+    <a class="btn btn-secondary" href="{% url 'profile' %}">
+      <svg class="icon" aria-hidden="true"><use href="#icon-arrow-left"/></svg>
+      Back to profile
+    </a>
+  </div>
+</div>
+
+<div class="card panel form-panel wide">
+  <form method="post" enctype="multipart/form-data" novalidate>
+    {% csrf_token %}
+    {% for field in form %}
+      <div class="field">
+        {{ field.label_tag }}
+        {{ field }}
+        {% if field.help_text %}<div class="helptext">{{ field.help_text }}</div>{% endif %}
+        {% for error in field.errors %}<p class="err">{{ error }}</p>{% endfor %}
+      </div>
+    {% endfor %}
+    <div class="form-actions">
+      <button class="btn" type="submit">
+        <svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg>
+        Save changes
+      </button>
+      <a class="btn btn-secondary" href="{% url 'profile' %}">Cancel</a>
     </div>
-  {% endfor %}
-  <button class="btn" type="submit">Save changes</button>
-  <a href="{% url 'profile' %}">Cancel</a>
-</form>
+  </form>
+</div>
 {% endblock %}
