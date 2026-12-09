@@ -114,11 +114,59 @@ end. All 33 checks passed:
 - A product with order history cannot be deleted.
 - WhiteNoise serves `/static/admin/css/base.css` with HTTP 200.
 - An invalid URL returns the custom EzyTech 404 page with HTTP 404.
+- Supabase Data API roles (`anon`, `authenticated`) cannot read any Django
+  table: all grants are revoked and row-level security is enabled on every
+  table in `public`.
 
 The test accounts are listed in the README and in the Final SDD
 (`docs/EzyTech-Cardenas-PeterMartin-G2-SDD.pdf`).
 
-## 5. Keep-alive (free tier)
+## 5. Supabase Data API hardening
+
+Supabase creates an `anon` and an `authenticated` role for its Data API
+(PostgREST) and, by default, grants them full access to every new table in the
+`public` schema. The application only uses Django's ORM, so those API roles must
+never reach the Django tables. Supabase's security advisor flags the default
+setup with two critical alerts:
+
+- `rls_disabled_in_public` – "Table publicly accessible"
+- `sensitive_columns_exposed` – "Sensitive data publicly accessible"
+
+The fix is the idempotent script
+[`docs/sql/harden_public_schema.sql`](sql/harden_public_schema.sql). It:
+
+- revokes all table, sequence, and function privileges from `anon` and
+  `authenticated`;
+- enables row-level security on every table in `public` (no policies are
+  needed, because Django's database role has `BYPASSRLS`);
+- revokes the default privileges so tables created by future migrations are
+  not exposed automatically.
+
+Run it as the database owner, in the Supabase SQL editor or from a shell:
+
+```bash
+psql "$DATABASE_URL" -f docs/sql/harden_public_schema.sql
+```
+
+Re-run it after adding new models. Django's role is the table owner and has
+`BYPASSRLS`, so logins, checkout, and admin actions are unaffected. Verify with:
+
+```sql
+select tablename, rowsecurity
+from pg_tables
+where schemaname = 'public'
+order by tablename;
+
+select table_name, grantee, privilege_type
+from information_schema.role_table_grants
+where table_schema = 'public'
+  and grantee in ('anon', 'authenticated');
+```
+
+The first query must show `rowsecurity = true` for every table, and the second
+must return no rows. The advisor alerts clear after its next scan.
+
+## 6. Keep-alive (free tier)
 
 Free Supabase projects pause after a week without database activity, and free
 Render services sleep after inactivity. The deployed project keeps both awake
@@ -155,7 +203,7 @@ limit 5;
 The job is only a convenience for the course demo; the application does not
 depend on it.
 
-## 6. Notes and limitations
+## 7. Notes and limitations
 
 - Render's free filesystem is ephemeral. Profile photo uploads work while the
   instance runs but are lost after a redeploy/restart. Moving media to
