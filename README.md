@@ -182,6 +182,10 @@ The production deployment follows the full guide in
    accounts, sample products, and sample orders.
 6. Verified HTTPS, login for both roles, checkout, admin status updates, static
    assets, `/health/`, and the custom 404 page in an incognito window.
+7. Hardened the Supabase `public` schema: revoked `anon`/`authenticated` access,
+   enabled row-level security on every table, and applied the SQL script in
+   [`docs/sql/harden_public_schema.sql`](docs/sql/harden_public_schema.sql) so
+   the Data API cannot expose Django data.
 
 ## Branching Workflow
 
@@ -196,6 +200,7 @@ The production deployment follows the full guide in
 - `docs/final-srs` – draft final SRS and PD4 README updates (PR #18)
 - `docs/audit-fixes` – migration and free-tier keep-alive documentation (PR #20)
 - `docs/final-sdd` – final SDD, README, and live deployment verification (final PD4 docs PR)
+- `fix/supabase-rls-hardening` – revokes Data API access and enables RLS on the public schema
 
 Increment PRs: work branches → `develop`; then `develop` → `main`. Render deploys
 from `main`, so the final SDD and README reach the live repository only after the
@@ -206,6 +211,7 @@ from `main`, so the final SDD and README reach the live repository only after th
 - `docs/EzyTech-Cardenas-PeterMartin-G2-SDD.pdf` – Final Software Design Document (PD4), including the final SRS
 - `docs/EzyTech-Cardenas-PeterMartin-G2-SRS.pdf` – archived SRS draft from the earlier PD4 submission
 - `docs/DEPLOYMENT.md` – Supabase + Render deployment guide
+- `docs/sql/harden_public_schema.sql` – revokes Supabase Data API access and enables RLS
 - `docs/EzyTech-Cardenas-PeterMartin-G2-PD3.pdf` – completed official PD3 hardening report
 - `docs/EzyTech-Cardenas-PeterMartin-G2-PD3.docx` – editable PD3 report source
 - `docs/EzyTech-Cardenas-PeterMartin-G2-PD2.pdf` – completed official PD2 report with user-flow screenshots
