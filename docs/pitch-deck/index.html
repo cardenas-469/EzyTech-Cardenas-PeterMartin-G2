@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EzyTech Pitch Deck</title>
+<style>
+  @page { size: 13.333in 7.5in; margin: 0; }
+  * { box-sizing: border-box; }
+  :root {
+    --navy: #0f172a;
+    --navy-2: #020617;
+    --blue: #0369a1;
+    --blue-2: #0ea5e9;
+    --blue-soft: #e0f2fe;
+    --ink: #0f172a;
+    --muted: #475569;
+    --line: #e2e8f0;
+    --bg: #f8fafc;
+    --white: #ffffff;
+    --green: #047857;
+    --amber: #b45309;
+    --red: #b91c1c;
+  }
+  html, body { margin: 0; padding: 0; background: #cbd5e1; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; color: var(--ink); }
+  .slide {
+    width: 1280px; height: 720px; position: relative; overflow: hidden;
+    background: var(--bg); page-break-after: always; break-after: page;
+  }
+  .slide:last-child { page-break-after: auto; break-after: auto; }
+  .slide::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px;
+    background: linear-gradient(90deg, var(--navy), var(--blue) 55%, var(--blue-2));
+  }
+  .topbar {
+    position: absolute; top: 24px; left: 56px; right: 56px; height: 34px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: #64748b;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--navy); font-weight: 800; letter-spacing: .02em; }
+  .brand-mark {
+    width: 30px; height: 30px; border-radius: 9px; background: var(--navy); color: white;
+    display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 900;
+    box-shadow: inset 0 -6px 12px rgba(14,165,233,.25);
+  }
+  .brand small { font-size: 8.5px; font-weight: 600; letter-spacing: .18em; color: #64748b; display: block; margin-top: 1px; }
+  .topbar .right { color: #94a3b8; }
+  .page-no {
+    position: absolute; right: 56px; bottom: 26px; font-size: 10px; color: #94a3b8;
+    letter-spacing: .12em;
+  }
+  .page-no strong { color: var(--navy); }
+  .content { position: absolute; left: 56px; right: 56px; top: 84px; bottom: 48px; }
+  h1 { margin: 0; font-size: 42px; line-height: 1.03; letter-spacing: -.035em; }
+  h2 { margin: 0; font-size: 32px; line-height: 1.08; letter-spacing: -.025em; }
+  h3 { margin: 0; font-size: 17px; line-height: 1.2; letter-spacing: -.01em; }
+  p { margin: 0; }
+  .eyebrow { color: var(--blue); font-size: 10.5px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; margin-bottom: 11px; }
+  .lede { color: var(--muted); font-size: 16px; line-height: 1.45; max-width: 900px; }
+  .small { font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+  .tiny { font-size: 10px; color: #64748b; line-height: 1.4; }
+  .accent { color: var(--blue); }
+  .navy { color: var(--navy); }
+  .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+  .kicker { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #64748b; }
+
+  .title-slide {
+    background:
+      radial-gradient(900px 500px at 88% 12%, rgba(14,165,233,.22), transparent 60%),
+      radial-gradient(700px 500px at 10% 100%, rgba(3,105,161,.18), transparent 60%),
+      linear-gradient(135deg, #020617 0%, #0f172a 62%, #0b2b45 100%);
+    color: white;
+  }
+  .title-slide::before { background: linear-gradient(90deg, #0ea5e9, #38bdf8, #0369a1); }
+  .title-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+    background-size: 52px 52px;
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,.9), rgba(0,0,0,.35));
+  }
+  .title-content { position: absolute; left: 84px; right: 84px; top: 92px; bottom: 56px; display: flex; flex-direction: column; justify-content: space-between; }
+  .title-brand { display: flex; align-items: center; gap: 16px; }
+  .title-brand .mark { width: 52px; height: 52px; border-radius: 16px; background: #0ea5e9; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 900; color: #00111f; }
+  .title-brand .name { font-size: 17px; font-weight: 800; letter-spacing: .02em; }
+  .title-brand .sub { font-size: 10px; letter-spacing: .22em; color: #7dd3fc; text-transform: uppercase; margin-top: 3px; }
+  .title-main h1 { font-size: 82px; line-height: .92; letter-spacing: -.055em; margin: 0 0 20px; }
+  .title-main .tagline { font-size: 26px; color: #bae6fd; letter-spacing: -.02em; margin-bottom: 22px; }
+  .title-main .desc { font-size: 15px; color: #cbd5e1; line-height: 1.55; max-width: 720px; }
+  .title-meta { display: flex; gap: 28px; align-items: end; justify-content: space-between; }
+  .title-meta .person { font-size: 15px; font-weight: 700; }
+  .title-meta .person span { display: block; font-size: 11px; color: #94a3b8; font-weight: 500; margin-top: 3px; }
+  .title-meta .links { text-align: right; font-size: 11px; color: #94a3b8; line-height: 1.6; }
+  .title-meta .links strong { color: #e0f2fe; font-weight: 700; }
+  .pill-row { display: flex; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
+  .pill { border: 1px solid rgba(125,211,252,.35); background: rgba(14,165,233,.12); color: #bae6fd; border-radius: 999px; padding: 6px 11px; font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .grid-2 { display: grid; grid-template-columns: 1.08fr .92fr; gap: 28px; }
+  .card {
+    background: var(--white); border: 1px solid var(--line); border-radius: 16px;
+    box-shadow: 0 18px 50px -34px rgba(15,23,42,.32);
+  }
+  .card-pad { padding: 19px 20px; }
+  .card h3 { margin-bottom: 7px; }
+  .card p { color: var(--muted); font-size: 12.5px; line-height: 1.48; }
+  .num-badge {
+    width: 28px; height: 28px; border-radius: 9px; background: var(--blue-soft); color: var(--blue);
+    display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 13px;
+    margin-bottom: 11px;
+  }
+  .icon-tile {
+    width: 40px; height: 40px; border-radius: 12px; background: var(--blue-soft); color: var(--blue);
+    display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 14px;
+    margin-bottom: 13px;
+  }
+  .role-card { border-top: 4px solid var(--blue); }
+  .role-card.admin { border-top-color: var(--navy); }
+  .role-title { display: flex; align-items: baseline; gap: 8px; }
+  .role-title span { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: #64748b; font-weight: 800; }
+  ul.clean { margin: 8px 0 0; padding: 0; list-style: none; }
+  ul.clean li { font-size: 12.3px; color: var(--muted); line-height: 1.45; padding-left: 16px; position: relative; margin: 5px 0; }
+  ul.clean li::before { content: ""; position: absolute; left: 0; top: 6px; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); }
+  ul.clean.dark li::before { background: var(--navy); }
+  .callout {
+    margin-top: 18px; border-radius: 14px; padding: 13px 16px; background: #0f172a; color: white;
+    font-size: 12.5px; line-height: 1.45; display: flex; gap: 12px; align-items: center;
+  }
+  .callout strong { color: #7dd3fc; }
+  .callout .tag { font-size: 9px; letter-spacing: .14em; text-transform: uppercase; color: #7dd3fc; font-weight: 800; white-space: nowrap; }
+
+  .flow-row { display: flex; align-items: stretch; gap: 0; margin-top: 18px; }
+  .flow-step { flex: 1; background: white; border: 1px solid var(--line); border-radius: 14px; padding: 16px 15px; position: relative; }
+  .flow-step::after { content: "→"; position: absolute; right: -15px; top: 50%; transform: translateY(-50%); color: #94a3b8; font-size: 20px; font-weight: 700; z-index: 2; }
+  .flow-step:last-child::after { display: none; }
+  .flow-step .step-no { font-size: 9px; font-weight: 800; letter-spacing: .16em; color: var(--blue); text-transform: uppercase; }
+  .flow-step h3 { font-size: 14px; margin: 5px 0 6px; }
+  .flow-step p { font-size: 10.6px; color: var(--muted); line-height: 1.4; }
+  .flow-gap { width: 16px; flex: 0 0 16px; }
+  .flow-step { margin-right: 16px; }
+  .flow-step:last-child { margin-right: 0; }
+
+  .shot-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; margin-top: 16px; }
+  .shot-card { background: white; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 18px 50px -34px rgba(15,23,42,.32); }
+  .shot-card img { width: 100%; height: 286px; object-fit: cover; object-position: top center; display: block; background: #e2e8f0; }
+  .shot-cap { padding: 10px 12px 11px; border-top: 1px solid var(--line); }
+  .shot-cap strong { display: block; font-size: 12px; margin-bottom: 2px; }
+  .shot-cap span { display: block; font-size: 10px; color: #64748b; line-height: 1.35; }
+  .source-note { margin-top: 10px; font-size: 9.5px; color: #94a3b8; }
+
+  .erd-wrap { margin-top: 8px; background: white; border: 1px solid var(--line); border-radius: 16px; padding: 8px 10px 6px; }
+  .erd-note { margin-top: 7px; font-size: 9.5px; color: #64748b; line-height: 1.4; }
+
+  table.data-table { width: 100%; border-collapse: collapse; margin-top: 14px; background: white; border-radius: 14px; overflow: hidden; box-shadow: 0 18px 50px -34px rgba(15,23,42,.32); }
+  table.data-table th { background: var(--navy); color: white; text-align: left; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; padding: 11px 14px; }
+  table.data-table td { border-bottom: 1px solid var(--line); padding: 12px 14px; vertical-align: top; font-size: 11.8px; color: var(--muted); line-height: 1.42; }
+  table.data-table tr:last-child td { border-bottom: 0; }
+  table.data-table td:first-child { color: var(--navy); font-weight: 800; font-size: 13px; }
+  table.data-table .key { color: var(--blue); font-weight: 800; }
+  .badge { display: inline-block; border-radius: 5px; padding: 2px 5px; font-size: 8.5px; font-weight: 800; letter-spacing: .06em; vertical-align: 1px; }
+  .badge.pk { background: #fef3c7; color: #92400e; }
+  .badge.fk { background: #dbeafe; color: #1d4ed8; }
+  .badge.uq { background: #dcfce7; color: #166534; }
+  .badge.ck { background: #fee2e2; color: #991b1b; }
+
+  .stack-top { display: flex; align-items: center; gap: 10px; margin-top: 16px; }
+  .stack-node { flex: 1; background: white; border: 1px solid var(--line); border-radius: 14px; padding: 15px 14px; min-height: 92px; }
+  .stack-node .kind { font-size: 8.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--blue); font-weight: 800; }
+  .stack-node strong { display: block; margin-top: 5px; font-size: 15px; }
+  .stack-node span { display: block; margin-top: 4px; font-size: 10.5px; color: #64748b; line-height: 1.35; }
+  .stack-arrow { color: #94a3b8; font-size: 20px; font-weight: 800; flex: 0 0 20px; text-align: center; }
+  .stack-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 15px; }
+  .mini-card { background: white; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .mini-card strong { display: block; font-size: 12px; }
+  .mini-card span { display: block; font-size: 10.2px; color: #64748b; line-height: 1.35; margin-top: 3px; }
+
+  .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 16px; }
+  .metric { background: white; border: 1px solid var(--line); border-radius: 14px; padding: 16px 16px 14px; }
+  .metric .big { font-size: 38px; font-weight: 900; letter-spacing: -.04em; color: var(--navy); line-height: 1; }
+  .metric .label { margin-top: 6px; font-size: 10.5px; color: #64748b; line-height: 1.35; }
+  .metric.green .big { color: var(--green); }
+  .metric.blue .big { color: var(--blue); }
+
+  .split-list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
+  .split-item { background: white; border: 1px solid var(--line); border-radius: 13px; padding: 13px 15px; }
+  .split-item .label { font-size: 8.8px; letter-spacing: .14em; text-transform: uppercase; font-weight: 800; color: #64748b; }
+  .split-item strong { display: block; font-size: 12.5px; margin: 4px 0 3px; }
+  .split-item p { font-size: 10.8px; color: var(--muted); line-height: 1.4; }
+
+  .future-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 18px; }
+  .future-card { background: white; border: 1px solid var(--line); border-radius: 16px; padding: 18px 18px 16px; border-top: 4px solid var(--blue); }
+  .future-card:nth-child(2) { border-top-color: #0ea5e9; }
+  .future-card:nth-child(3) { border-top-color: var(--navy); }
+  .future-card .when { font-size: 9px; letter-spacing: .14em; text-transform: uppercase; font-weight: 800; color: #64748b; }
+  .future-card h3 { margin: 5px 0 9px; font-size: 16px; }
+  .future-card li { font-size: 11.5px; color: var(--muted); line-height: 1.45; margin: 5px 0; }
+
+  .closing {
+    background:
+      radial-gradient(800px 450px at 85% 15%, rgba(14,165,233,.24), transparent 60%),
+      linear-gradient(135deg, #020617 0%, #0f172a 70%, #0b2b45 100%);
+    color: white;
+  }
+  .closing::before { background: linear-gradient(90deg, #38bdf8, #0ea5e9, #0369a1); }
+  .closing-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+    background-size: 52px 52px;
+  }
+  .closing-content { position: absolute; left: 76px; right: 76px; top: 92px; bottom: 56px; display: flex; flex-direction: column; justify-content: space-between; }
+  .closing h1 { font-size: 64px; line-height: .95; letter-spacing: -.05em; }
+  .closing .sub { font-size: 19px; color: #bae6fd; margin-top: 12px; }
+  .closing .links { display: flex; gap: 26px; margin-top: 26px; }
+  .closing .links div { font-size: 11px; color: #94a3b8; line-height: 1.5; }
+  .closing .links strong { display: block; color: #e0f2fe; font-size: 13px; margin-top: 2px; }
+  .closing .foot { display: flex; justify-content: space-between; align-items: end; border-top: 1px solid rgba(148,163,184,.25); padding-top: 16px; }
+  .closing .foot .thanks { font-size: 15px; font-weight: 700; }
+  .closing .foot small { color: #94a3b8; font-size: 10px; }
+</style>
+</head>
+<body>
+
+<!-- 1. TITLE -->
+<section class="slide title-slide">
+  <div class="title-grid"></div>
+  <div class="title-content">
+    <div class="title-brand">
+      <div class="mark">E</div>
+      <div>
+        <div class="name">EzyTech</div>
+        <div class="sub">Technology Store</div>
+      </div>
+    </div>
+
+    <div class="title-main">
+      <p class="eyebrow" style="color:#7dd3fc;">System Pitch Deck · Project Development 4</p>
+      <h1>EzyTech</h1>
+      <div class="tagline">Technology, handled end to end.</div>
+      <p class="desc">A deployed Django + PostgreSQL e-commerce platform where customers browse verified tech inventory, place stock-safe orders, and track fulfilment — while administrators manage the catalog and every order from one place.</p>
+      <div class="pill-row">
+        <span class="pill">Django 4.2</span>
+        <span class="pill">PostgreSQL · Supabase</span>
+        <span class="pill">Render · HTTPS</span>
+        <span class="pill">Live deployment</span>
+      </div>
+    </div>
+
+    <div class="title-meta">
+      <div class="person">
+        Cardenas, Peter Martin
+        <span>Section G2 · Final Project</span>
+      </div>
+      <div class="links">
+        Deployment<br>
+        <strong>https://ezytech-cardenas.onrender.com</strong><br>
+        Repository: github.com/cardenas-469/EzyTech-Cardenas-PeterMartin-G2
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. PROBLEM -->
+<section class="slide">
+  <div class="topbar"><div class="brand"><div class="brand-mark">E</div><div>EzyTech<small>Technology Store</small></div></div><div class="right">Problem</div></div>
+  <div class="content">
+    <p class="eyebrow">01 · The problem</p>
+    <h2>Small tech sellers lose track of stock and orders.</h2>
+    <p class="lede" style="margin-top:10px;">When inventory lives in spreadsheets, chat messages, and screenshots, every sale becomes a manual reconciliation problem. Customers see stale stock, staff oversell, and nobody can prove what happened to an order.</p>
+
+    <div class="grid-3" style="margin-top:20px;">
+      <div class="card card-pad">
+        <div class="num-badge">01</div>
+        <h3>Stock is not a source of truth</h3>
+        <p>Counts are edited by hand after each sale. Two customers can order the same last unit, and the seller discovers the shortage only after payment.</p>
+      </div>
+      <div class="card card-pad">
+        <div class="num-badge">02</div>
+        <h3>Orders have no lifecycle</h3>
+        <p>Without a controlled Pending → Confirmed → Shipped → Completed trail, status updates are lost in chat and cancelled orders are never reconciled with stock.</p>
+      </div>
+      <div class="card card-pad">
+        <div class="num-badge">03</div>
+        <h3>Everyone can do everything</h3>
+        <p>There is no clear customer/admin boundary and no ownership check. A customer can change an ID in a URL and reach another customer's record.</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <span class="tag">Who is affected</span>
+      <div>Small and student-run technology retailers, their staff, and customers buying hardware. The cost is overselling, cancelled orders, lost history, and no audit trail. <strong>EzyTech makes the catalog and order record the single source of truth.</strong></div>
+    </div>
+  </div>
+  <div class="page-no"><strong>02</strong> / 14</div>
+</section>
+
+<!-- 3. SOLUTION -->
+<section class="slide">
+  <div class="topbar"><div class="brand"><div class="brand-mark">E</div><div>EzyTech<small>Technology Store</small></div></div><div class="right">Solution</div></div>
+  <div class="content">
+    <p class="eyebrow">02 · The solution</p>
+    <h2>One deployed system for catalog, checkout, and fulfilment.</h2>
+    <p class="lede" style="margin-top:10px;">EzyTech is a role-based web application. Customers shop and manage their own orders; administrators control products and the order lifecycle. Both roles work from the same live PostgreSQL data.</p>
+
+    <div class="grid-2" style="margin-top:20px; grid-template-columns: 1fr 1fr;">
+      <div class="card role-card card-pad">
+        <div class="role-title"><div class="icon-tile" style="margin:0;">C</div><div><h3>Customer</h3><span>Shop & track</span></div></div>
+        <ul class="clean">
+          <li>Browse and search the product catalog with live stock counts.</li>
+          <li>Place a single-product order through validated checkout.</li>
+          <li>View only their own order history and order details.</li>
+          <li>Cancel a pending order, restoring stock exactly once.</li>
+          <li>Delete a cancelled order without double-restoring stock.</li>
+          <li>Maintain their profile and profile photo.</li>
+        </ul>
+      </div>
+      <div class="card role-card admin card-pad">
+        <div class="role-title"><div class="icon-tile" style="margin:0; background:#e2e8f0; color:#0f172a;">A</div><div><h3>Administrator</h3><span>Operate & fulfil</span></div></div>
+        <ul class="clean dark">
+          <li>Create, read, update, and delete products.</li>
+          <li>See every customer order, not only their own.</li>
+          <li>Move orders through the controlled status workflow.</li>
+          <li>Cancel pending or confirmed orders and restore stock.</li>
+          <li>Use the dashboard for product, order, and sales totals.</li>
+          <li>Protected deletes keep ordered products for record keeping.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:16px;">
+      <span class="tag">Live system</span>
+      <div>Deployed at <strong>https://ezytech-cardenas.onrender.com</strong> — HTTPS, Gunicorn, WhiteNoise, Supabase PostgreSQL, and environment-based secrets.</div>
+    </div>
+  </div>
+  <div class="page-no"><strong>03</strong> / 14</div>
+</section>
+
+<!-- 4. CORE FEATURE -->
+<section class="slide">
+  <div class="topbar"><div class="brand"><div class="brand-mark">E</div><div>EzyTech<small>Technology Store</small></div></div><div class="right">Core feature</div></div>
+  <div class="content">
+    <p class="eyebrow">03 · Core feature</p>
+    <h2>Product Catalog & Order Management</h2>
+    <p class="lede" style="margin-top:9px;">The core feature is the full vertical slice from browsing a product to recording and fulfilling an order. It connects every entity and exercises every layer of the system.</p>
+
+    <div class="flow-row" style="margin-top:18px;">
+      <div class="flow-step"><div class="step-no">01 · Browse</div><h3>Product catalog</h3><p>Search by name or description; see live price and stock.</p></div>
+      <div class="flow-step"><div class="step-no">02 · Checkout</div><h3>Validated quantity</h3><p>Quantity must be between 1 and the available stock.</p></div>
+      <div class="flow-step"><div class="step-no">03 · Reserve</div><h3>Atomic stock</h3><p>Row lock + transaction; stock cannot go negative.</p></div>
+      <div class="flow-step"><div class="step-no">04 · Record</div><h3>Order created</h3><p>Server computes total and stores the order.</p></div>
+      <div class="flow-step"><div class="step-no">05 · Fulfil</div><h3>Track & update</h3><p>Customer history; admin status workflow.</p></div>
+    </div>
+
+    <div class="grid-3" style="margin-top:18px;">
+      <div class="card card-pad">
+        <h3>Why it is the core</h3>
+        <p>It is the only flow that touches <strong>User</strong>, <strong>Product</strong>, and <strong>Order</strong> together — and it proves the data design, not just the UI.</p>
+      </div>
+      <div class="card card-pad">
+        <h3>Business value</h3>
+        <p>It prevents overselling, gives every order a traceable lifecycle, and gives the administrator one place to operate the store.</p>
+      </div>
+      <div class="card card-pad">
+        <h3>Guardrails</h3>
+        <p>Server-side validation, role checks, ownership checks, CSRF, transactions, foreign keys, and database CHECK constraints.</p>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:15px;">
+      <span class="tag">Scope note</span>
+      <div>The release intentionally supports <strong>one product per order</strong>. A multi-item cart is future work (SDD §11), not a hidden gap in the demo.</div>
+    </div>
+  </div>
+  <div class="page-no"><strong>04</strong> / 14</div>
+</section>
+
+<!-- 5. CUSTOMER SCREENSHOTS -->
+<section class="slide">
+  <div class="topbar"><div class="brand"><div class="brand-mark">E</div><div>EzyTech<small>Technology Store</small></div></div><div class="right">Deployed system · customer</div></div>
+  <div class="content">
+    <p class="eyebrow">04 · Screenshots</p>
+    <h2>The customer journey on the live deployment.</h2>
+    <div class="shot-grid">
+      <div class="shot-card">
+        <img src="../screenshots/deck/01-catalog-deployed-4x3.jpeg" alt="Live EzyTech product catalog">
+        <div class="shot-cap"><strong>Catalog</strong><span>Search, live stock, price per unit, and Order now entry point.</span></div>
+      </div>
+      <div class="shot-card">
+        <img src="../screenshots/deck/02-checkout-deployed-4x3.jpeg" alt="Live EzyTech checkout page">
+        <div class="shot-cap"><strong>Checkout</strong><span>Product summary, available stock, and quantity form.</span></div>
+      </div>
+      <div class="shot-card">
+        <img src="../screenshots/deck/03-order-history-deployed-4x3.jpeg" alt="Live EzyTech order history">
+        <div class="shot-cap"><strong>Order history</strong><span>Own orders only, status badges, filter, and row actions.</span></div>
+      </div>
+    </div>
+    <p class="source-note">Captured from https://ezytech-cardenas.onrender.com on 09 December 2026. No localhost screenshots are used in this deck.</p>
+  </div>
+  <div class="page-no"><strong>05</strong> / 14</div>
+</section>
+
+<!-- 6. ADMIN + VALIDATION SCREENSHOTS -->
+<section class="slide">
+  <div class="topbar"><div class="brand"><div class="brand-mark">E</div><div>EzyTech<small>Technology Store</small></div></div><div class="right">Deployed system · admin & guardrails</div></div>
+  <div class="content">
+    <p class="eyebrow">05 · Screenshots</p>
+    <h2>Admin operations and the guardrails behind them.</h2>
+    <div class="shot-grid">
+      <div class="shot-card">
+        <img src="../screenshots/deck/05-admin-dashboard-deployed-4x3.jpeg" alt="Live EzyTech admin dashboard">
+        <div class="shot-cap"><strong>Admin dashboard</strong><span>Products, pending/active orders, low stock, confirmed sales.</span></div>
+      </div>
+      <div class="shot-card">
+        <img src="../screenshots/deck/06-admin-orders-deployed-4x3.jpeg" alt="Live EzyTech admin order list">
+        <div class="shot-cap"><strong>All customer orders</strong><span>Search, status filters, status update, and protected delete.</span></div>
+      </div>
+      <div class="shot-card">
+        <img src="../screenshots/deck/04-validation-error-deployed-4x3.jpeg" alt="Live EzyTech validation error">
+        <div class="shot-cap"><strong>Validation error</strong><span>Quantity above stock is rejected; no order is created.</span></div>
+      </div>
+    </div>
+    <p class="source-note">The same deployed database backs every screenshot. The validation capture used an over-stock quantity and left the order table unchanged.</p>
+  </div>
+  <div class="page-no"><strong>06</strong> / 14</div>
+</section>
+
+<!-- 7. ERD -->
+<section class="slide">
+  <div class="topbar"><div class="brand"><div class="brand-mark">E</div><div>EzyTech<small>Technology Store</small></div></div><div class="right">Entity relationship diagram</div></div>
+  <div class="content">
+    <p class="eyebrow">06 · ERD</p>
+    <h2>Three domain entities, explicit keys, and cardinality.</h2>
+    <div class="erd-wrap">
+      <svg viewBox="0 0 1160 398" width="100%" height="398" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="EzyTech ERD: User, Product and Order">
+        <defs>
+          <style>
+            .ent { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.2; }
+            .ent-head { fill: #0f172a; }
+            .ent-title { fill: #ffffff; font: 800 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: .08em; }
+            .row-a { fill: #f8fafc; }
+            .row-b { fill: #ffffff; }
+            .attr { fill: #334155; font: 11px "SFMono-Regular", Menlo, Consolas, monospace; }
+            .rel { stroke: #0369a1; stroke-width: 1.8; fill: none; }
+            .rel-dash { stroke: #0ea5e9; stroke-width: 1.8; fill: none; stroke-dasharray: 5 4; }
+            .rel-label { fill: #0369a1; font: 700 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: .06em; text-transform: uppercase; }
+            .card-label { fill: #475569; font: 700 10px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+            .badge-pk { fill: #fef3c7; }
+            .badge-fk { fill: #dbeafe; }
+            .badge-uq { fill: #dcfce7; }
+            .badge-ck { fill: #fee2e2; }
+            .badge-txt { font: 800 8px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: .04em; }
+          </style>
+        </defs>
+
+        <!-- creates relationship above boxes -->
+        <path class="rel-dash" d="M155 38 L155 20 L1005 20 L1005 38"/>
+        <path class="rel" d="M155 38 L155 26 M1005 38 L995 27 M1005 38 L1005 27 M1005 38 L1015 27"/>
+        <text class="rel-label" x="580" y="14" text-anchor="middle">creates (admin)</text>
+        <text class="card-label" x="580" y="31" text-anchor="middle">1 : 0..*</text>
+
+        <!-- User box -->
+        <rect class="ent" x="0" y="38" width="310" height="286" rx="12"/>
+        <rect class="ent-head" x="0" y="38" width="310" height="34" rx="12"/>
+        <rect class="ent-head" x="0" y="60" width="310" height="12"/>
+        <text class="ent-title" x="16" y="60">USER</text>
+        <text class="attr" x="16" y="92">id</text><rect class="badge-pk" x="235" y="82" width="24" height="14" rx="3"/><text class="badge-txt" x="239" y="92">PK</text>
+        <text class="attr" x="16" y="114">username</text><rect class="badge-uq" x="225" y="104" width="34" height="14" rx="3"/><text class="badge-txt" x="229" y="114">UQ</text>
+        <text class="attr" x="16" y="136">email</text><rect class="badge-uq" x="235" y="126" width="24" height="14" rx="3"/><text class="badge-txt" x="239" y="136">UQ</text>
+        <text class="attr" x="16" y="158">password</text>
+        <text class="attr" x="16" y="180">first_name</text>
+        <text class="attr" x="16" y="202">last_name</text>
+        <text class="attr" x="16" y="224">role</text><rect class="badge-ck" x="222" y="214" width="37" height="14" rx="3"/><text class="badge-txt" x="226" y="224">CHECK</text>
+        <text class="attr" x="16" y="246">contact_number</text>
+        <text class="attr" x="16" y="268">profile_photo</text>
+        <text class="attr" x="16" y="290">is_staff / is_superuser</text>
+        <text class="attr" x="16" y="312">date_joined</text>
+
+        <!-- places relationship -->
+        <path class="rel" d="M310 150 L425 150"/>
+        <path class="rel" d="M318 142 L318 158"/>
+        <path class="rel" d="M425 150 L411 140 M425 150 L411 150 M425 150 L411 160"/>
+        <text class="rel-label" x="368" y="139" text-anchor="middle">places</text>
+        <text class="card-label" x="368" y="171" text-anchor="middle">1 : 0..*</text>
+
+        <!-- Order box -->
+        <rect class="ent" x="425" y="38" width="310" height="286" rx="12"/>
+        <rect class="ent-head" x="425" y="38" width="310" height="34" rx="12"/>
+        <rect class="ent-head" x="425" y="60" width="310" height="12"/>
+        <text class="ent-title" x="441" y="60">ORDER</text>
+        <text class="attr" x="441" y="92">id</text><rect class="badge-pk" x="660" y="82" width="24" height="14" rx="3"/><text class="badge-txt" x="664" y="92">PK</text>
+        <text class="attr" x="441" y="114">user_id</text><rect class="badge-fk" x="650" y="104" width="34" height="14" rx="3"/><text class="badge-txt" x="654" y="114">FK</text>
+        <text class="attr" x="441" y="136">product_id</text><rect class="badge-fk" x="650" y="126" width="34" height="14" rx="3"/><text class="badge-txt" x="654" y="136">FK</text>
+        <text class="attr" x="441" y="158">quantity</text><rect class="badge-ck" x="650" y="148" width="34" height="14" rx="3"/><text class="badge-txt" x="654" y="158">CHECK</text>
+        <text class="attr" x="441" y="180">total_price</text><rect class="badge-ck" x="650" y="170" width="34" height="14" rx="3"/><text class="badge-txt" x="654" y="180">CHECK</text>
+        <text class="attr" x="441" y="202">status</text>
+        <text class="attr" x="441" y="224">created_at</text>
+        <line x1="425" y1="242" x2="735" y2="242" stroke="#e2e8f0"/>
+        <text class="attr" x="441" y="264" style="fill:#64748b; font-size:10px;">quantity ≥ 1</text>
+        <text class="attr" x="441" y="286" style="fill:#64748b; font-size:10px;">total_price &gt; 0</text>
+        <text class="attr" x="441" y="308" style="fill:#64748b; font-size:10px;">status default: Pending</text>
+
+        <!-- is for relationship -->
+        <path class="rel" d="M735 150 L850 150"/>
+        <path class="rel" d="M742 142 L742 158"/>
+        <path class="rel" d="M850 150 L836 140 M850 150 L836 150 M850 150 L836 160"/>
+        <text class="rel-label" x="792" y="139" text-anchor="middle">is for</text>
+        <text class="card-label" x="792" y="171" text-anchor="middle">0..* : 1</text>
+
+        <!-- Product box -->
+        <rect class="ent" x="850" y="38" width="310" height="286" rx="12"/>
+        <rect class="ent-head" x="850" y="38" width="310" height="34" rx="12"/>
+        <rect class="ent-head" x="850" y="60" width="310" height="12"/>
+        <text class="ent-title" x="866" y="60">PRODUCT</text>
+        <text class="attr" x="866" y="92">id</text><rect class="badge-pk" x="1085" y="82" width="24" height="14" rx="3"/><text class="badge-txt" x="1089" y="92">PK</text>
+        <text class="attr" x="866" y="114">name</text><rect class="badge-uq" x="1085" y="104" width="24" height="14" rx="3"/><text class="badge-txt" x="1089" y="114">UQ</text>
+        <text class="attr" x="866" y="136">description</text>
+        <text class="attr" x="866" y="158">price</text><rect class="badge-ck" x="1085" y="148" width="24" height="14" rx="3"/><text class="badge-txt" x="1089" y="158">CK</text>
+        <text class="attr" x="866" y="180">stock</text><rect class="badge-ck" x="1085" y="170" width="24" height="14" rx="3"/><text class="badge-txt" x="1089" y="180">CK</text>
+        <text class="attr" x="866" y="202">created_by_id</text><rect class="badge-fk" x="1075" y="192" width="34" height="14" rx="3"/><text class="badge-txt" x="1079" y="202">FK</text>
+        <text class="attr" x="866" y="224">created_at</text>
+        <line x1="850" y1="242" x2="1160" y2="242" stroke="#e2e8f0"/>
+        <text class="attr" x="866" y="264" style="fill:#64748b; font-size:10px;">price &gt; 0</text>
+        <text class="attr" x="866" y="286" style="fill:#64748b; font-size:10px;">stock ≥ 0</text>
+        <text class="attr" x="866" y="308" style="fill:#64748b; font-size:10px;">created_by ON DELETE SET NULL</text>
+
+        <!-- legend -->
+        <text class="rel-label" x="0" y="362">READING THE DIAGRAM</text>
+        <text class="card-label" x="0" y="381">One customer places zero-to-many orders; each order belongs to exactly one customer and one product. One admin creates zero-to-many products.</text>
+        <rect class="badge-pk" x="0" y="388" width="24" height="10" rx="2"/><text class="badge-txt" x="28" y="397">PK</text>
+        <rect class="badge-fk" x="58" y="388" width="24" height="10" rx="2"/><text class="badge-txt" x="86" y="397">FK</text>
+        <rect class="badge-uq" x="116" y="388" width="24" height="10" rx="2"/><text class="badge-txt" x="144" y="397">UQ</text>
+        <rect class="badge-ck" x="174" y="388" width="24" height="10" rx="2"/><text class="badge-txt" x="202" y="397">CHECK</text>
+        <text class="card-label" x="240" y="397">PK = primary key · FK = foreign key · UQ = unique · CHECK = database check constraint</text>
+      </svg>
+    </div>
+    <p class="erd-note">Domain ERD shown above. Django's framework tables (groups, permissions, sessions, admin log, migrations) support authentication and session state; they are managed by Django and omitted here so the three business entities stay readable.</p>
+  </div>
+  <div class="page-no"><strong>07</strong> / 14</div>
+</section>
+
+<!-- 8. DATA DESIGN -->
+<section class="slide">
+  <div class="topbar"><div class="brand"><div class="brand-mark">E</div><div>EzyTech<small>Technology Store</small></div></div><div class="right">Data design</div></div>
+  <div class="content">
+    <p class="eyebrow">07 · Data design</p>
+    <h2>Keys, relationships, and constraints that protect the data.</h2>
+    <table class="data-table">
+      <thead><tr><th>Entity</th><th>Key fields</th><th>Relationships, constraints, and delete rules</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>User</td>
+          <td><span class="key">id</span> PK · username <span class="badge uq">UQ</span> · email <span class="badge uq">UQ</span> · role · password hash</td>
+          <td>One user places many orders. Username and email are unique; email uniqueness is case-insensitive. Role is restricted to <strong>admin</strong> or <strong>customer</strong>; superusers are forced to admin. Passwords are hashed by Django.</td>
+        </tr>
+        <tr>
+          <td>Product</td>
+          <td><span class="key">id</span> PK · name <span class="badge uq">UQ</span> · price <span class="badge ck">CHECK</span> · stock <span class="badge ck">CHECK</span> · created_by <span class="badge fk">FK</span></td>
+          <td>One product can appear in many orders. <strong>price &gt; 0</strong> and <strong>stock ≥ 0</strong> are database check constraints. <strong>created_by</strong> references User with <strong>ON DELETE SET NULL</strong>, so deleting an admin does not destroy the catalog.</td>
+        </tr>
+        <tr>
+          <td>Order</td>
+          <td><span class="key">id</span> PK · user_id <span class="badge fk">FK</span> · product_id <span class="badge fk">FK</span> · quantity <span class="badge ck">CHECK</span> · total_price <span class="badge ck">CHECK</span> · status</td>
+          <td>Each order belongs to exactly one customer and one product. <strong>user_id ON DELETE CASCADE</strong> removes a user's orders with the account. <strong>product_id ON DELETE PROTECT</strong> keeps products that have order history. <strong>quantity ≥ 1</strong> and <strong>total_price &gt; 0</strong> are enforced in PostgreSQL.</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="callout">
+      <span class="tag">Defence in depth</span>
+      <div>Django forms give users friendly errors; the same rules are repeated as <strong>database constraints</strong> so correctness holds even if a view, script, or admin action bypasses the form. Required fields are <strong>NOT NULL</strong>; only contact number, profile photo, and product creator are optional.</div>
+    </div>
+    <div class="split-list" style="margin-top:14px; grid-template-columns: repeat(4, 1fr); gap: 10px;">
+      <div class="split-item"><div class="label">Unique</div><strong>No duplicates</strong><p>One account per username/e-mail and one product per name.</p></div>
+      <div class="split-item"><div class="label">Check</div><strong>No impossible values</strong><p>Price and total must be positive; stock and quantity cannot be negative.</p></div>
+      <div class="split-item"><div class="label">Foreign keys</div><strong>No orphan records</strong><p>CASCADE removes a user's orders; PROTECT keeps ordered products.</p></div>
+      <div class="split-item"><div class="label">Lock + transaction</div><strong>No double-spend</strong><p>Row locks and one atomic commit keep stock and orders consistent.</p></div>
+    </div>
+  </div>
+  <div class="page-no"><strong>08</strong> / 14</div>
+</section>
+
+<!-- 9. INFORMATION FLOW -->
+<section class="slide">
+  <div class="topbar"><div class="brand"><div class="brand-mark">E</div><div>EzyTech<small>Technology Store</small></div></div><div class="right">Information flow</div></div>
+  <div class="content">
+    <p class="eyebrow">08 · Information flow</p>
+    <h2>How one checkout moves through the system.</h2>
+    <div class="flow-row" style="margin-top:18px;">
+      <div class="flow-step"><div class="step-no">Input</div><h3>Checkout form</h3><p>Customer selects a product and submits a quantity from the deployed page.</p></div>
+      <div class="flow-step"><div class="step-no">Validate</div><h3>Form + access rules</h3><p>Login required; <span class="mono">OrderForm</span> checks 1 ≤ quantity ≤ stock; ownership applies to later actions.</p></div>
+      <div class="flow-step"><div class="step-no">Process</div><h3>Atomic transaction</h3><p><span class="mono">transaction.atomic()</span> plus <span class="mono">select_for_update()</span> locks the product row.</p></div>
+      <div class="flow-step"><div class="step-no">Store</div><h3>Two record changes</h3><p>INSERT the order; UPDATE product stock — both commit together or neither does.</p></div>
+      <div class="flow-step"><div class="step-no">Output</div><h3>Reports & actions</h3><p>Order history, admin dashboard totals, status workflow, and stock restoration on cancellation.</p></div>
+    </div>
+
+    <div class="grid-2" style="margin-top:20px; grid-template-columns: 1.05fr .95fr;">
+      <div class="card card-pad">
+        <h3>Stored records after the action</h3>
+        <p class="mono" style="font-size:10.5px; color:#334155; margin-top:8px; line-height:1.6;">
+          INSERT INTO products_order<br>
+          &nbsp;&nbsp;(user_id, product_id, quantity, total_price, status, created_at)<br>
+          VALUES (customer, product, 2, 6998.00, 'Pending', now());<br><br>
+          UPDATE products_product<br>
+          SET stock = stock - 2 WHERE id = product;
+        </p>
+      </div>
+      <div class="card card-pad">
+        <h3>Failure and cancellation paths</h3>
+        <ul class="clean" style="margin-top:8px;">
+          <li>Quantity above stock → form error; <strong>no INSERT</strong>.</li>
+          <li>Concurrent requests → row lock + CHECK constraints prevent overselling.</li>
+          <li>Cancel pending order → status becomes Cancelled; stock restored once.</li>
+          <li>Delete cancelled order → no second stock restore.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout" style="margin-top:14px;">
+      <span class="tag">Outputs</span>
+      <div>The customer sees a success message and order history; the administrator sees the order on the dashboard and can move it through the allowed status graph.</div>
+    </div>
+  </div>
+  <div class="page-no"><strong>09</strong> / 14</div>
+</section>
+
+<!-- 10. TECHNOLOGY STACK -->
+<section class="slide">
+  <div class="topbar"><div class="brand"><div class="brand-mark">E</div><div>EzyTech<small>Technology Store</small></div></div><div class="right">Technology stack</div></div>
+  <div class="content">
+    <p class="eyebrow">09 · Technology stack</p>
+    <h2>A small, production-shaped stack.</h2>
+    <div class="stack-top">
+      <div class="stack-node"><div class="kind">Client</div><strong>Browser</strong><span>HTML forms, CSS design system, progressive JS navigation</span></div>
+      <div class="stack-arrow">→</div>
+      <div class="stack-node"><div class="kind">Hosting</div><strong>Render</strong><span>HTTPS web service · Gunicorn · 2 workers</span></div>
+      <div class="stack-arrow">→</div>
+      <div class="stack-node"><div class="kind">Application</div><strong>Django 4.2</strong><span>Accounts, products, templates, ORM, security middleware</span></div>
+      <div class="stack-arrow">→</div>
+      <div class="stack-node"><div class="kind">Database</div><strong>Supabase PostgreSQL</strong><span>Managed PostgreSQL 17 · TLS session pooler</span></div>
+    </div>
+
+    <div class="stack-grid">
+      <div class="mini-card"><strong>Django ORM + migrations</strong><span>Models, transactions, row locks, constraints, and reproducible schema changes.</span></div>
+      <div class="mini-card"><strong>WhiteNoise + collectstatic</strong><span>Hashed, compressed static assets served by the app without a separate CDN.</span></div>
+      <div class="mini-card"><strong>GitHub → Render</strong><span>Work branches → develop → main. Render deploys the main branch.</span></div>
+      <div class="mini-card"><strong>Security controls</strong><span>HTTPS redirect, secure cookies, CSRF, HSTS, role and ownership checks.</span></div>
+      <div class="mini-card"><strong>Environment secrets</strong><span>Credentials are stored in Render and never committed to the repository.</span></div>
+      <div class="mini-card"><strong>Database API hardening</strong><span>Supabase Data API roles blocked; RLS enabled on every table.</span></div>
+    </div>
+
+    <div class="callout" style="margin-top:15px;">
+      <span class="tag">Why this stack</span>
+      <div>It matches the course's information-management focus: a relational schema with real constraints, a server-rendered application, and a public deployment that can be verified — without introducing a separate frontend or infrastructure the project cannot maintain.</div>
+    </div>
+  </div>
+  <div class="page-no"><strong>10</strong> / 14</div>
+</section>
+
+<!-- 11. VERIFICATION -->
+<section class="slide">
+  <div class="topbar"><div class="brand"><div class="brand-mark">E</div><div>EzyTech<small>Technology Store</small></div></div><div class="right">Verification</div></div>
+  <div class="content">
+    <p class="eyebrow">10 · Verification</p>
+    <h2>Verified locally and against the deployed system.</h2>
+    <div class="metrics">
+      <div class="metric green"><div class="big">74/74</div><div class="label">Automated Django tests passing</div></div>
+      <div class="metric blue"><div class="big">33/33</div><div class="label">Live deployment audit checks</div></div>
+      <div class="metric"><div class="big">12/12</div><div class="label">Tables with row-level security enabled</div></div>
+      <div class="metric green"><div class="big">0</div><div class="label">Public Data API grants on Django tables</div></div>
+    </div>
+
+    <div class="split-list">
+      <div class="split-item">
+        <div class="label">Automated suite covers</div>
+        <strong>Accounts · catalog · orders · hardening</strong>
+        <p>Registration, login, role dashboards, product CRUD permissions, duplicate names, checkout, stock deduction, cancellation, deletion, status transitions, cross-user access, CSRF, POST-only actions, custom 403/404, and database constraints.</p>
+      </div>
+      <div class="split-item">
+        <div class="label">Live audit covers</div>
+        <strong>Real HTTP flows on the public URL</strong>
+        <p>HTTPS load, health endpoint, both role logins, catalog, checkout, oversell rejection, stock reduction, cancellation, delete, cross-user blocking, admin CRUD, status updates, static assets, and the custom 404 page.</p>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:14px;">
+      <span class="tag">Current production</span>
+      <div><strong>https://ezytech-cardenas.onrender.com</strong> · health returns <span class="mono">{"status":"ok"}</span> · Render deployed from <span class="mono">main</span> · Supabase advisor conditions satisfied after RLS hardening.</div>
+    </div>
+  </div>
+  <div class="page-no"><strong>11</strong> / 14</div>
+</section>
+
+<!-- 12. CHALLENGES & LESSONS -->
+<section class="slide">
+  <div class="topbar"><div class="brand"><div class="brand-mark">E</div><div>EzyTech<small>Technology Store</small></div></div><div class="right">Challenges & lessons</div></div>
+  <div class="content">
+    <p class="eyebrow">11 · Challenges & lessons learned</p>
+    <h2>What broke, what we changed, and what we learned.</h2>
+    <div class="grid-2" style="margin-top:16px; grid-template-columns: 1fr 1fr;">
+      <div class="card card-pad">
+        <h3>Supabase pooler blocks test-database creation</h3>
+        <p><strong>Lesson:</strong> separate test and production settings. The suite runs on in-memory SQLite; the deployed app always uses PostgreSQL. Tests stay fast and repeatable while production keeps the real constraints.</p>
+      </div>
+      <div class="card card-pad">
+        <h3>Two checkouts could oversell the last unit</h3>
+        <p><strong>Lesson:</strong> a form check is not enough. Checkout re-reads the product with <span class="mono">select_for_update()</span>, revalidates stock, and writes the order and stock update in one transaction, backed by CHECK constraints.</p>
+      </div>
+      <div class="card card-pad">
+        <h3>Changing an ID in the URL reached another user's order</h3>
+        <p><strong>Lesson:</strong> authorization needs object-level ownership checks, not only role checks. Every order detail, cancel, and delete verifies the owner or admin and returns a safe redirect or 403.</p>
+      </div>
+      <div class="card card-pad">
+        <h3>Supabase exposed new public tables by default</h3>
+        <p><strong>Lesson:</strong> managed platforms have their own default security posture. The fix was to revoke <span class="mono">anon</span>/<span class="mono">authenticated</span> grants, enable RLS on all tables, and keep an idempotent hardening script in the repo.</p>
+      </div>
+    </div>
+    <div class="callout" style="margin-top:15px;">
+      <span class="tag">Biggest lesson</span>
+      <div>A deployed demo is not the same as a correct system. The final checks had to exercise real HTTP flows, real database rows, and real role boundaries — not just click through the happy path on localhost.</div>
+    </div>
+  </div>
+  <div class="page-no"><strong>12</strong> / 14</div>
+</section>
+
+<!-- 13. FUTURE -->
+<section class="slide">
+  <div class="topbar"><div class="brand"><div class="brand-mark">E</div><div>EzyTech<small>Technology Store</small></div></div><div class="right">Future improvements</div></div>
+  <div class="content">
+    <p class="eyebrow">12 · Future improvements</p>
+    <h2>What comes after the course release.</h2>
+    <div class="future-grid">
+      <div class="future-card">
+        <div class="when">Next</div>
+        <h3>Complete the buying flow</h3>
+        <ul class="clean">
+          <li>Multi-item cart and merged checkout with cart-level stock reservation.</li>
+          <li>Online payment gateway and payment status records.</li>
+          <li>Shipping carrier integration and tracking updates.</li>
+        </ul>
+      </div>
+      <div class="future-card">
+        <div class="when">Later</div>
+        <h3>Improve the customer experience</h3>
+        <ul class="clean">
+          <li>E-mail notifications and self-service password reset.</li>
+          <li>Object storage for profile photos.</li>
+          <li>Product reviews, ratings, and recommendations.</li>
+        </ul>
+      </div>
+      <div class="future-card">
+        <div class="when">Production hardening</div>
+        <h3>Operate at larger scale</h3>
+        <ul class="clean">
+          <li>Rate limiting and audit logging.</li>
+          <li>Sales analytics and CSV export.</li>
+          <li>Background workers, caching, and horizontal scaling.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout" style="margin-top:20px;">
+      <span class="tag">Scope discipline</span>
+      <div>These items are intentionally out of scope for PD4 and are documented in the Final SDD (§11). The deployed system does not claim features that are not built.</div>
+    </div>
+  </div>
+  <div class="page-no"><strong>13</strong> / 14</div>
+</section>
+
+<!-- 14. CLOSING -->
+<section class="slide closing">
+  <div class="closing-grid"></div>
+  <div class="closing-content">
+    <div>
+      <p class="eyebrow" style="color:#7dd3fc;">13 · Thank you</p>
+      <h1>EzyTech<br>is live.</h1>
+      <p class="sub">Technology, handled end to end — catalog, checkout, and fulfilment in one deployed system.</p>
+      <div class="links">
+        <div>DEPLOYMENT<strong>https://ezytech-cardenas.onrender.com</strong></div>
+        <div>REPOSITORY<strong>github.com/cardenas-469/EzyTech-Cardenas-PeterMartin-G2</strong></div>
+        <div>DOCUMENTATION<strong>Final SDD · Deployment Guide · README</strong></div>
+      </div>
+    </div>
+    <div class="foot">
+      <div class="thanks">Thank you — questions?</div>
+      <small>Cardenas, Peter Martin · Section G2 · Project Development 4 · December 2026</small>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
