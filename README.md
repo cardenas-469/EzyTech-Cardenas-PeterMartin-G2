@@ -22,6 +22,24 @@ stock changes, cancellation/deletion, cross-user access blocking, admin product
 CRUD, status transitions, CSRF protection, static assets, and the custom 404
 page.
 
+## Final Project Deliverables (Pitch Deck and Videos)
+
+The final PD4 submission consists of a 14-slide pitch deck and three videos.
+The deck is ready; the videos must be recorded by the student.
+
+- **Pitch deck PDF:** [`docs/EzyTech-Cardenas-PeterMartin-G2-PitchDeck.pdf`](docs/EzyTech-Cardenas-PeterMartin-G2-PitchDeck.pdf)
+- **Deck source and rebuild steps:** [`docs/pitch-deck/`](docs/pitch-deck/)
+- **5–7 minute speaker notes:** [`docs/final-requirements/SPEAKER-NOTES.md`](docs/final-requirements/SPEAKER-NOTES.md)
+- **User-level demo runbook:** [`docs/final-requirements/VIDEO-USER-DEMO.md`](docs/final-requirements/VIDEO-USER-DEMO.md)
+- **Code-level demo runbook:** [`docs/final-requirements/VIDEO-CODE-DEMO.md`](docs/final-requirements/VIDEO-CODE-DEMO.md)
+- **Database queries for the code demo:** [`docs/final-requirements/DEMO-SQL.sql`](docs/final-requirements/DEMO-SQL.sql)
+- **Readiness checklist:** [`docs/final-requirements/READINESS.md`](docs/final-requirements/READINESS.md)
+- **Upload and submission guide:** [`docs/final-requirements/SUBMISSION.md`](docs/final-requirements/SUBMISSION.md)
+
+The deck uses fresh screenshots captured from the live deployment on December
+9, 2026. The ERD, data design, information flow, technology stack, challenges,
+and future work slides are based on the Final SDD and the implemented code.
+
 ## Hardening (PD3)
 
 PD3 does not add new features. It hardens the existing vertical slice:
@@ -201,6 +219,7 @@ The production deployment follows the full guide in
 - `docs/audit-fixes` – migration and free-tier keep-alive documentation (PR #20)
 - `docs/final-sdd` – final SDD, README, and live deployment verification (final PD4 docs PR)
 - `fix/supabase-rls-hardening` – revokes Data API access and enables RLS on the public schema
+- `docs/final-pitch-deck` – final pitch deck PDF, speaker notes, and video runbooks
 
 Increment PRs: work branches → `develop`; then `develop` → `main`. Render deploys
 from `main`, so the final SDD and README reach the live repository only after the
@@ -209,6 +228,8 @@ from `main`, so the final SDD and README reach the live repository only after th
 ## Project Documentation
 
 - `docs/EzyTech-Cardenas-PeterMartin-G2-SDD.pdf` – Final Software Design Document (PD4), including the final SRS
+- `docs/EzyTech-Cardenas-PeterMartin-G2-PitchDeck.pdf` – 14-slide final pitch deck
+- `docs/final-requirements/` – speaker notes, video runbooks, SQL demo queries, readiness checklist, and submission guide
 - `docs/EzyTech-Cardenas-PeterMartin-G2-SRS.pdf` – archived SRS draft from the earlier PD4 submission
 - `docs/DEPLOYMENT.md` – Supabase + Render deployment guide
 - `docs/sql/harden_public_schema.sql` – revokes Supabase Data API access and enables RLS
